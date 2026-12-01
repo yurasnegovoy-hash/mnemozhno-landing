@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Набор «Верни себя» · Шкапуля</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<meta name="theme-color" content="#2a1216">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#2a1216; --card:rgba(255,247,241,.07); --line:rgba(255,247,241,.14); --gold:#f3c66b; --cream:#fff7f1; --muted:rgba(255,247,241,.7); --wine:#7a1f32; }
+  * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html, body { margin:0; background:var(--bg); color:var(--cream); }
+  body { font-family:'Manrope', system-ui, sans-serif; font-weight:500; font-size:16px; line-height:1.42; padding-bottom:calc(104px + env(safe-area-inset-bottom)); }
+  .wrap { max-width:520px; margin:0 auto; }
+  .hero { position:relative; height:118vw; max-height:600px; background:url('img/hero.jpg') center top/cover; }
+  .hero:after { content:""; position:absolute; inset:0; background:linear-gradient(180deg, rgba(42,18,22,0) 35%, rgba(42,18,22,.78) 72%, var(--bg) 100%); }
+  .hero .in { position:absolute; left:20px; right:20px; bottom:14px; z-index:2; }
+  .tag { font-weight:800; font-size:11px; letter-spacing:.18em; text-transform:uppercase; color:var(--gold); margin-bottom:8px; }
+  h1 { font-weight:700; font-size:30px; line-height:1.12; letter-spacing:-.01em; margin:0; text-wrap:balance; }
+  h1 em { font-style:normal; color:var(--gold); }
+  .blk { margin:14px 14px 0; background:var(--card); border-radius:20px; padding:18px 18px; }
+  .blk p { margin:0; color:var(--muted); }
+  h3 { font-weight:700; font-size:18px; line-height:1.2; margin:0 0 4px; }
+  .it { padding:12px 0; border-top:1px solid var(--line); }
+  .it:first-of-type { border-top:0; padding-top:0; }
+  .it:last-of-type { padding-bottom:0; }
+  .it small { display:block; font-weight:800; font-size:10.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--gold); margin-bottom:4px; }
+  .it span { display:block; color:var(--muted); font-size:15px; }
+  .why { margin-top:14px; padding:12px 14px; border-radius:14px; background:rgba(243,198,107,.12); font-size:15px; }
+  .why b { color:var(--gold); font-weight:700; }
+  .pl { display:flex; align-items:center; gap:12px; background:rgba(255,247,241,.1); border-radius:16px; padding:12px 14px; margin-top:10px; cursor:pointer; user-select:none; }
+  .pl:first-of-type { margin-top:2px; }
+  .pl .bt { flex:none; width:46px; height:46px; border-radius:50%; background:var(--gold); position:relative; }
+  .pl .bt:after { content:""; position:absolute; left:18px; top:13px; border-left:15px solid var(--bg); border-top:10px solid transparent; border-bottom:10px solid transparent; }
+  .pl.on .bt:after { left:15px; top:14px; width:5px; height:18px; border:0; border-left:5px solid var(--bg); border-right:5px solid var(--bg); }
+  .pl .tx { flex:1; min-width:0; }
+  .pl b { display:block; font-weight:700; font-size:15.5px; line-height:1.2; }
+  .pl span { font-size:13px; color:var(--muted); }
+  .pl .bar { height:4px; border-radius:2px; background:rgba(255,247,241,.2); margin-top:8px; overflow:hidden; }
+  .pl .bar i { display:block; height:4px; width:0; background:var(--gold); }
+  .pages { display:flex; gap:8px; margin-top:12px; }
+  .pages img { width:calc((100% - 16px) / 3); border-radius:8px; display:block; }
+  .rev img { width:100%; border-radius:14px; display:block; margin-top:10px; }
+  .note { font-size:13px; color:rgba(255,247,241,.55); margin-top:10px; }
+  details { border-top:1px solid var(--line); padding:13px 0; }
+  details:first-of-type { border-top:0; padding-top:2px; }
+  details:last-of-type { padding-bottom:2px; }
+  summary { list-style:none; cursor:pointer; font-weight:600; font-size:16px; display:flex; justify-content:space-between; gap:12px; }
+  summary::-webkit-details-marker { display:none; }
+  summary:after { content:"+"; color:var(--gold); font-weight:700; }
+  details[open] summary:after { content:"−"; }
+  details p { margin:8px 0 0; color:var(--muted); font-size:15px; }
+  .price { margin:14px 14px 0; background:#fbf3ee; color:#3a1a22; border-radius:20px; padding:20px; text-align:center; }
+  .price s { font-size:18px; opacity:.55; }
+  .price .n { font-weight:800; font-size:54px; line-height:1.05; color:var(--wine); }
+  .price .t { font-size:14.5px; }
+  .buy { display:block; width:100%; border:0; margin-top:14px; background:var(--wine); color:var(--cream); border-radius:14px; padding:16px; font:inherit; font-weight:700; font-size:17px; cursor:pointer; }
+  .stick { position:fixed; left:0; right:0; bottom:0; padding:12px 14px calc(14px + env(safe-area-inset-bottom)); background:linear-gradient(180deg, rgba(42,18,22,0), var(--bg) 36%); z-index:5; }
+  .stick .in { max-width:520px; margin:0 auto; }
+  .stick button { display:block; width:100%; border:0; background:var(--gold); color:var(--bg); border-radius:14px; padding:16px; font:inherit; font-weight:800; font-size:16.5px; cursor:pointer; }
+  .owned { display:none; }
+  body.is-owned .price, body.is-owned .stick { display:none; }
+  body.is-owned .owned { display:block; }
+  body.no-tg .stick button, body.no-tg .buy { background:#5a4a4c; color:#d9cfd0; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero"><div class="in"><div class="tag">набор «верни себя»</div><h1>Один вечер, чтобы прожить это и самой <em>закрыть эту историю</em></h1></div></div>
+
+  <div class="blk">
+    <div class="tag">сначала послушай меня</div>
+    <div class="pl" data-a="n_dasha"><div class="bt"></div><div class="tx"><b>Что такое отвязка и как она проходит</b><span>Даша, полторы минуты</span><div class="bar"><i></i></div></div></div>
+  </div>
+
+  <div class="blk">
+    <div class="tag">что внутри и в каком порядке</div>
+    <div class="it"><small>один вечер</small><h3>Гипноз «Отвязка»</h3><span>22 минуты. Закрывает канал, через который ты до сих пор сливаешь свою силу в ту историю. Если с первого раза не отпустило, возвращаешься к ней через время</span></div>
+    <div class="it"><small>каждый день</small><h3>Практика «Женская энергия»</h3><span>14 минут. Когда канал закрыт, внутри освобождается место, и его нужно наполнить собой</span></div>
+    <div class="it"><small>первая неделя</small><h3>Гайд «7 шагов»</h3><span>Твой справочник: что делать, если накрыла злость, пришли слёзы или он вдруг сам написал</span></div>
+    <div class="why"><b>Порядок важен.</b> Сначала закрыть, потом наполнить</div>
+  </div>
+
+  <div class="blk">
+    <div class="tag">послушай, как это звучит</div>
+    <div class="pl" data-a="n_otv"><div class="bt"></div><div class="tx"><b>«Отвязка», фрагмент</b><span>минута из 22</span><div class="bar"><i></i></div></div></div>
+    <div class="pl" data-a="n_en"><div class="bt"></div><div class="tx"><b>«Женская энергия», фрагмент</b><span>минута из 14</span><div class="bar"><i></i></div></div></div>
+  </div>
+
+  <div class="blk">
+    <div class="tag">загляни в гайд</div>
+    <p>Три страницы из четырнадцати</p>
+    <div class="pages"><img src="img/g1.jpg" alt=""><img src="img/g2.jpg" alt=""><img src="img/g3.jpg" alt=""></div>
+  </div>
+
+  <div class="blk rev">
+    <div class="tag">что мне пишут после отвязки</div>
+    <div class="pl" data-a="n_rev"><div class="bt"></div><div class="tx"><b>Голосовой отзыв</b><span>как крутила клубочек и что сказала ему</span><div class="bar"><i></i></div></div></div>
+    <img src="img/r1.jpg" alt=""><img src="img/r2.jpg" alt="">
+    <div class="note">Скрины и голосовое показываю как есть, я ничего в них не правила</div>
+  </div>
+
+  <div class="blk">
+    <div class="tag">частые вопросы</div>
+    <details><summary>А это точно мне поможет?</summary><p>Обещать результат за тебя я не буду, это было бы нечестно. Запись остаётся у тебя навсегда, и её можно повторить, когда почувствуешь, что это нужно</p></details>
+    <details><summary>Я боюсь гипноза</summary><p>Это запись моего голоса на 22 минуты. Ты лежишь с закрытыми глазами, всё слышишь и всё помнишь, а в любой момент можешь открыть глаза и поставить на паузу. Тобой никто не управляет, ты идёшь за моим голосом в своём темпе</p></details>
+    <details><summary>Он после этого вернётся?</summary><p>Что будет делать он, я не знаю и обещать не буду. Эта запись про тебя: чтобы твои силы перестали уходить к нему и остались у тебя</p></details>
+    <details><summary>Я уже в отношениях, мне можно?</summary><p>Можно. Отвязку делают и те, кто давно с другим мужчиной, а прежний всё равно не выходит из головы. Слушать её можно в наушниках наедине, хоть в машине</p></details>
+    <details><summary>Сколько нужно времени и где слушать?</summary><p>На отвязку нужен один вечер и 22 минуты: наушники, авиарежим, приглушённый свет. Вторая практика занимает 14 минут в день. Всё лежит в твоём кабинете в боте и остаётся навсегда</p></details>
+  </div>
+
+  <div class="price">
+    <s id="full">1 999 ₽</s>
+    <div class="n" id="price">999 ₽</div>
+    <div class="t" id="left">цена действует 24 часа</div>
+    <button class="buy" data-pay>Забрать набор</button>
+  </div>
+
+  <div class="blk owned"><h3>Набор уже твой 🤍</h3><p>Он лежит в личном кабинете</p><button class="buy" id="cab" style="background:var(--gold);color:var(--bg)">Открыть кабинет</button></div>
+</div>
+
+<div class="stick"><div class="in"><button data-pay id="sbtn">Забрать набор за 999 ₽</button></div></div>
+
+<script>
+const API = 'https://200-165-230-69.sslip.io';
+const tg = window.Telegram && Telegram.WebApp;
+const init = tg && tg.initData || '';
+let D = null, cur = null;
+if (tg) { try { tg.ready(); tg.expand(); tg.setHeaderColor && tg.setHeaderColor('#2a1216'); tg.setBackgroundColor && tg.setBackgroundColor('#2a1216'); } catch (e) {} }
+const rub = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' ₽';
+function word(n) { const a = n % 10, b = n % 100; return a === 1 && b !== 11 ? 'час' : a >= 2 && a <= 4 && !(b >= 12 && b <= 14) ? 'часа' : 'часов'; }
+function paint() {
+  if (!D) return;
+  document.body.classList.toggle('is-owned', !!D.owned);
+  const sale = D.price < D.full;
+  document.getElementById('full').style.display = sale ? '' : 'none';
+  document.getElementById('price').textContent = rub(D.price);
+  const left = Math.max(0, D.left - Math.floor((Date.now() - D.t0) / 1000));
+  let t = sale ? 'цена действует 24 часа' : 'навсегда твой, начать можно в любой день', s = '';
+  if (sale && left > 0) {
+    const h = Math.floor(left / 3600), m = Math.floor(left % 3600 / 60);
+    t = h >= 1 ? 'цена действует ещё ' + h + ' ' + word(h) + ' ' + m + ' мин' : 'цена действует ещё ' + m + ' мин';
+    s = ' · ещё ' + h + ':' + String(m).padStart(2, '0');
+  }
+  document.getElementById('left').textContent = t;
+  document.getElementById('sbtn').textContent = 'Забрать набор за ' + rub(D.price) + s;
+}
+async function load() {
+  if (!init) { document.body.classList.add('no-tg'); document.getElementById('left').textContent = 'открой эту страницу из бота, чтобы купить'; return; }
+  try {
+    const r = await fetch(API + '/api/nabor', {headers: {'X-Init-Data': init}});
+    if (!r.ok) throw 0;
+    D = await r.json(); D.t0 = Date.now();
+    paint(); setInterval(paint, 30000);
+  } catch (e) { document.getElementById('left').textContent = 'не получилось загрузить цену, обнови страницу'; }
+}
+document.querySelectorAll('[data-pay]').forEach(b => b.addEventListener('click', () => {
+  if (!D) { if (!init) location.href = 'https://t.me/shkapulyaa_bot?start=vs_page'; return; }
+  try { fetch(API + '/api/nabor?ev=pay', {headers: {'X-Init-Data': init}, keepalive: true}); } catch (e) {}
+  location.href = D.pay;
+}));
+document.getElementById('cab').addEventListener('click', () => { location.href = (D && D.app) || 'https://shkapulya.ru/app/'; });
+document.querySelectorAll('.pl').forEach(p => {
+  const a = new Audio(); a.preload = 'none'; p._a = a;
+  a.addEventListener('timeupdate', () => { if (a.duration) p.querySelector('.bar i').style.width = (a.currentTime / a.duration * 100) + '%'; });
+  a.addEventListener('ended', () => { p.classList.remove('on'); p.querySelector('.bar i').style.width = '0'; });
+  p.addEventListener('click', () => {
+    if (!D || !D.audio) { if (!init) alert('Записи открываются внутри бота'); return; }
+    if (!a.src) a.src = D.audio[p.dataset.a];
+    if (cur && cur !== p) { cur._a.pause(); cur.classList.remove('on'); }
+    if (a.paused) { a.play(); p.classList.add('on'); cur = p; } else { a.pause(); p.classList.remove('on'); }
+  });
+});
+load();
+</script>
+</body>
+</html>
