@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>После практики · Шкапуля</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<meta name="theme-color" content="#2a1216">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#2a1216; --card:rgba(255,247,241,.07); --line:rgba(255,247,241,.14); --gold:#f3c66b; --cream:#fff7f1; --muted:rgba(255,247,241,.72); --wine:#7a1f32; }
+  * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html, body { margin:0; background:var(--bg); color:var(--cream); }
+  body { font-family:'Manrope', system-ui, sans-serif; font-weight:500; font-size:16px; line-height:1.45; padding-bottom:calc(40px + env(safe-area-inset-bottom)); }
+  body.open { padding-bottom:calc(104px + env(safe-area-inset-bottom)); }
+  .wrap { max-width:520px; margin:0 auto; }
+  .hero { position:relative; height:92vw; max-height:480px; background:#3a1a20 center top/cover; }
+  .hero:after { content:""; position:absolute; inset:0; background:linear-gradient(180deg, rgba(42,18,22,.05) 20%, rgba(42,18,22,.8) 68%, var(--bg) 100%); }
+  .hero .in { position:absolute; left:20px; right:20px; bottom:10px; z-index:2; }
+  .tag { font-weight:800; font-size:11px; letter-spacing:.18em; text-transform:uppercase; color:var(--gold); margin-bottom:8px; }
+  h1 { font-weight:700; font-size:29px; line-height:1.14; letter-spacing:-.01em; margin:0; text-wrap:balance; }
+  h2 { font-weight:700; font-size:24px; line-height:1.16; letter-spacing:-.01em; margin:0 0 6px; text-wrap:balance; }
+  h3 { font-weight:700; font-size:18px; line-height:1.2; margin:0 0 4px; }
+  .blk { margin:14px 14px 0; background:var(--card); border-radius:20px; padding:18px; }
+  .blk p { margin:0; color:var(--muted); }
+  .blk p + p { margin-top:10px; }
+
+  /* выбор ощущения */
+  .feel { margin:6px 14px 0; display:grid; gap:9px; }
+  .feel button { display:flex; align-items:center; gap:12px; width:100%; text-align:left; border:1px solid var(--line); background:var(--card); color:var(--cream); border-radius:16px; padding:15px 16px; font:inherit; font-weight:600; font-size:16px; cursor:pointer; transition:background .2s, border-color .2s, opacity .3s; }
+  .feel button i { flex:none; width:22px; height:22px; border-radius:50%; border:2px solid rgba(255,247,241,.4); position:relative; transition:border-color .2s, background .2s; }
+  .feel button.on { background:rgba(243,198,107,.14); border-color:var(--gold); }
+  .feel button.on i { border-color:var(--gold); background:var(--gold); }
+  .feel button.on i:after { content:""; position:absolute; left:6px; top:2px; width:5px; height:10px; border:solid var(--bg); border-width:0 2.5px 2.5px 0; transform:rotate(45deg); }
+  .feel.done button:not(.on) { opacity:.45; }
+  .hint { margin:12px 20px 0; font-size:13.5px; color:rgba(255,247,241,.5); }
+  body.open .hint { display:none; }
+
+  /* ответ Даши */
+  .dasha { display:none; margin:14px 14px 0; padding:16px 18px 18px; border-radius:20px; background:linear-gradient(160deg, rgba(243,198,107,.2), rgba(243,198,107,.07)); }
+  body.open .dasha { display:block; animation:up .5s ease both; }
+  .dasha .who { display:flex; align-items:center; gap:10px; margin-bottom:10px; }
+  .dasha .who span { width:34px; height:34px; border-radius:50%; background:var(--gold); color:var(--bg); font-weight:800; font-size:16px; display:grid; place-items:center; }
+  .dasha .who b { font-weight:700; font-size:14.5px; }
+  .dasha .who small { display:block; font-weight:500; font-size:12.5px; color:var(--muted); }
+  .dasha p { margin:0; font-size:17px; line-height:1.42; }
+
+  .rest { display:none; }
+  body.open .rest { display:block; }
+  .rv { opacity:0; transform:translateY(18px); transition:opacity .6s ease, transform .6s ease; }
+  .rv.in { opacity:1; transform:none; }
+  @keyframes up { from { opacity:0; transform:translateY(14px); } to { opacity:1; transform:none; } }
+  @media (prefers-reduced-motion: reduce) { .rv { opacity:1; transform:none; transition:none; } body.open .dasha { animation:none; } }
+
+  /* чек-лист */
+  .chk { display:grid; gap:8px; margin-top:14px; }
+  .chk label { display:flex; gap:12px; align-items:flex-start; background:rgba(255,247,241,.07); border-radius:14px; padding:13px 14px; cursor:pointer; font-weight:600; font-size:15.5px; line-height:1.3; transition:background .2s; }
+  .chk input { position:absolute; opacity:0; pointer-events:none; }
+  .chk label i { flex:none; width:22px; height:22px; margin-top:-1px; border-radius:7px; border:2px solid rgba(255,247,241,.4); position:relative; transition:background .2s, border-color .2s; }
+  .chk label.on { background:rgba(243,198,107,.14); }
+  .chk label.on i { background:var(--gold); border-color:var(--gold); }
+  .chk label.on i:after { content:""; position:absolute; left:6px; top:2px; width:5px; height:10px; border:solid var(--bg); border-width:0 2.5px 2.5px 0; transform:rotate(45deg); }
+  .cnt { margin-top:12px; font-size:13.5px; color:rgba(255,247,241,.55); min-height:20px; }
+  .cnt b { color:var(--gold); font-weight:700; }
+
+  /* тезис */
+  .say { margin:26px 22px 8px; }
+  .say p { margin:0; font-size:19px; line-height:1.35; color:var(--cream); }
+  .say strong { display:block; margin-top:12px; font-weight:800; font-size:31px; line-height:1.06; letter-spacing:-.01em; text-transform:uppercase; color:var(--gold); text-wrap:balance; }
+
+  /* карточка практики */
+  .prod { margin:20px 14px 0; border-radius:22px; overflow:hidden; background:#fbf3ee; color:#3a1a22; }
+  .prod .top { padding:20px 20px 16px; background:linear-gradient(150deg, #8a2238, #5e1626); color:var(--cream); }
+  .prod .top .tag { color:var(--gold); }
+  .prod .top h2 { font-size:27px; margin:0; }
+  .meta { display:flex; flex-wrap:wrap; gap:6px; margin-top:12px; }
+  .meta span { font-weight:700; font-size:12.5px; padding:6px 11px; border-radius:99px; background:rgba(255,247,241,.14); }
+  .prod .body { padding:6px 20px 18px; }
+  .it { padding:14px 0; border-top:1px solid rgba(58,26,34,.12); }
+  .it:first-child { border-top:0; }
+  .it small { display:block; font-weight:800; font-size:10.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--wine); margin-bottom:4px; }
+  .it span { display:block; font-size:15.5px; line-height:1.42; }
+
+  .pl { display:flex; align-items:center; gap:12px; background:rgba(255,247,241,.1); border-radius:16px; padding:12px 14px; margin-top:12px; cursor:pointer; user-select:none; }
+  .pl .bt { flex:none; width:48px; height:48px; border-radius:50%; background:var(--gold); position:relative; }
+  .pl .bt:after { content:""; position:absolute; left:19px; top:14px; border-left:15px solid var(--bg); border-top:10px solid transparent; border-bottom:10px solid transparent; }
+  .pl.on .bt:after { left:16px; top:15px; width:5px; height:18px; border:0; border-left:5px solid var(--bg); border-right:5px solid var(--bg); }
+  .pl .tx { flex:1; min-width:0; }
+  .pl b { display:block; font-weight:700; font-size:15.5px; line-height:1.2; }
+  .pl span { font-size:13px; color:var(--muted); }
+  .pl .bar { height:4px; border-radius:2px; background:rgba(255,247,241,.2); margin-top:8px; overflow:hidden; }
+  .pl .bar i { display:block; height:4px; width:0; background:var(--gold); }
+
+  .notice { margin:14px 14px 0; border-radius:20px; padding:20px; background:linear-gradient(160deg, rgba(243,198,107,.2), rgba(243,198,107,.06)); }
+  .notice p { margin:0; font-weight:700; font-size:21px; line-height:1.22; text-wrap:balance; }
+
+  .story p { color:var(--cream); font-size:15.5px; }
+  .story p:first-of-type { margin-top:2px; }
+  .rev img { width:100%; border-radius:14px; display:block; margin-top:10px; }
+  .note { font-size:13px; color:rgba(255,247,241,.55); margin-top:10px; }
+
+  details { border-top:1px solid var(--line); padding:13px 0; }
+  details:first-of-type { border-top:0; padding-top:2px; }
+  details:last-of-type { padding-bottom:2px; }
+  summary { list-style:none; cursor:pointer; font-weight:600; font-size:16px; display:flex; justify-content:space-between; gap:12px; }
+  summary::-webkit-details-marker { display:none; }
+  summary:after { content:"+"; color:var(--gold); font-weight:700; }
+  details[open] summary:after { content:"−"; }
+  details p { margin:8px 0 0; color:var(--muted); font-size:15px; }
+
+  .price { margin:14px 14px 0; background:#fbf3ee; color:#3a1a22; border-radius:20px; padding:22px 20px 20px; text-align:center; }
+  .price .nm { font-weight:700; font-size:15px; }
+  .price s { font-size:18px; opacity:.55; display:none; }
+  .price .n { font-weight:800; font-size:56px; line-height:1.05; color:var(--wine); }
+  .price .t { font-size:14.5px; margin-top:2px; }
+  .buy { display:block; width:100%; border:0; margin-top:14px; background:var(--wine); color:var(--cream); border-radius:14px; padding:16px; font:inherit; font-weight:700; font-size:17px; cursor:pointer; }
+  .how { display:grid; gap:6px; margin-top:14px; text-align:left; font-size:14px; }
+  .how div { display:flex; gap:9px; align-items:baseline; }
+  .how div:before { content:""; flex:none; width:6px; height:6px; border-radius:50%; background:var(--wine); transform:translateY(-2px); }
+
+  .pk { display:none; margin:14px 14px 0; border:1px solid rgba(243,198,107,.5); border-radius:20px; padding:18px; }
+  .pk p { margin:0 0 12px; color:var(--muted); font-size:15px; }
+  .pk button { display:block; width:100%; border:1px solid var(--gold); background:transparent; color:var(--gold); border-radius:14px; padding:14px; font:inherit; font-weight:700; font-size:16px; cursor:pointer; }
+  .cab { display:block; width:calc(100% - 28px); margin:16px 14px 0; border:0; background:transparent; color:var(--muted); font:inherit; font-weight:600; font-size:15px; text-decoration:underline; text-underline-offset:4px; padding:10px; cursor:pointer; }
+
+  .stick { position:fixed; left:0; right:0; bottom:0; padding:12px 14px calc(14px + env(safe-area-inset-bottom)); background:linear-gradient(180deg, rgba(42,18,22,0), var(--bg) 36%); z-index:5; transform:translateY(110%); transition:transform .35s ease; }
+  body.open .stick.show { transform:none; }
+  .stick .in { max-width:520px; margin:0 auto; }
+  .stick button { display:block; width:100%; border:0; background:var(--gold); color:var(--bg); border-radius:14px; padding:16px; font:inherit; font-weight:800; font-size:16.5px; cursor:pointer; }
+  .owned { display:none; }
+  body.is-owned .price, body.is-owned .stick, body.is-owned .pk { display:none !important; }
+  body.is-owned .owned { display:block; }
+  body.no-tg .buy, body.no-tg .stick button { background:#5a4a4c; color:#d9cfd0; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero" id="hero"><div class="in"><div class="tag" id="h-tag"></div><h1 id="h-q"></h1></div></div>
+
+  <div class="feel" id="feel"></div>
+  <div class="hint">Нажми на свой вариант, я отвечу</div>
+
+  <div class="dasha"><div class="who"><span>Д</span><b>Даша<small>гипнолог и энергодиагност</small></b></div><p id="d-text"></p></div>
+
+  <div class="rest">
+    <div class="blk rv">
+      <div class="tag">что дальше</div>
+      <h2 id="b-title"></h2>
+      <p id="b-text"></p>
+      <div class="chk" id="chk"></div>
+      <div class="cnt" id="cnt"></div>
+    </div>
+
+    <div class="say rv"><p id="s-lead"></p><strong id="s-big"></strong></div>
+
+    <div class="prod rv">
+      <div class="top"><div class="tag">с этим работает практика</div><h2 id="p-name"></h2><div class="meta" id="p-meta"></div></div>
+      <div class="body" id="p-items"></div>
+    </div>
+
+    <div class="blk rv">
+      <div class="tag">послушай, как это звучит</div>
+      <div class="pl" id="pl"><div class="bt"></div><div class="tx"><b id="pl-t"></b><span id="pl-s"></span><div class="bar"><i></i></div></div></div>
+    </div>
+
+    <div class="notice rv"><div class="tag">что ты заметишь</div><p id="n-text"></p></div>
+
+    <div class="blk story rv"><div class="tag" id="st-tag"></div><div id="st-text"></div></div>
+
+    <div class="blk rev rv" id="rev" style="display:none"><div class="tag">что мне пишут после практики</div><div id="rev-img"></div><div class="note">Скрины настоящие, имена и личное в них закрыты</div></div>
+
+    <div class="blk rv"><div class="tag">частые вопросы</div><div id="faq"></div></div>
+
+    <div class="price rv" id="price-blk">
+      <div class="nm" id="pr-nm"></div>
+      <s id="pr-full"></s>
+      <div class="n" id="pr-n"></div>
+      <div class="t">остаётся у тебя навсегда</div>
+      <button class="buy" data-pay="p">Забрать практику</button>
+      <div class="how"><div>Оплата картой или по СБП, это минута</div><div>Запись сразу появится в твоём кабинете в боте</div><div id="pr-how"></div></div>
+    </div>
+
+    <div class="pk rv" id="pk"><div class="tag">или сразу все четыре</div><p id="pk-text"></p><button data-pay="k" id="pk-btn"></button></div>
+
+    <div class="blk owned"><h3>Эта практика уже твоя 🤍</h3><p>Она лежит в личном кабинете</p><button class="buy" data-cab style="background:var(--gold);color:var(--bg)">Открыть кабинет</button></div>
+
+    <button class="cab" data-cab>Все мои практики в кабинете</button>
+  </div>
+</div>
+
+<div class="stick" id="stick"><div class="in"><button data-pay="p" id="sbtn"></button></div></div>
+
+<script>
+const API = 'https://200-165-230-69.sslip.io';
+
+/* Платные практики: тексты из согласованных карточек и офферов бота */
+const PROD = {
+  horoshaya_devochka: {
+    name: '«Хорошая девочка»', gen: '«Хорошую девочку»', meta: ['8 минут', 'каждый день', 'навсегда твоя'], total: 8,
+    checks: ['Не отказываю, даже когда нет сил', 'Не прошу о помощи', 'Проверяю утюг из такси, ведь без меня всё развалится', 'Забочусь обо всех, а себя в этом списке нет'],
+    cnt: 'это роль удобной',
+    lead: 'Удобная это роль. Её выдали в детстве за пятёрки и «какая молодец»', big: 'Она съедает силы быстрее любой работы',
+    items: [
+      ['что это', '8 минут моим голосом, слушать можно каждый день'],
+      ['что ты поймёшь', 'Откуда взялась привычка стараться и почему тебя ценят за то, что ты делаешь, а про тебя саму забывают'],
+      ['как проходит', 'Ты встречаешься с той, которая всегда старается, говоришь ей спасибо, ведь она защищала тебя как могла, и снимаешь эту роль слой за слоем. А потом пробуешь состояние, в котором не нужно соответствовать'],
+      ['почему это работает', 'Роль снимается слоями, поэтому практику слушают много раз, и с каждым разом становится свободнее']],
+    notice: 'Сказать «мне не подходит» получается спокойно, без часа вины после',
+    stTag: 'история Оли',
+    story: ['В пятницу в шесть вечера коллега попросила Олю доделать отчёт, и Оля сказала «да мне не сложно», хотя дома её ждали с билетами в кино', 'В кино они не попали, отчёт Оля сдала в десять, а в такси ещё переживала, не обиделась ли коллега на её усталый голос', 'Оля думает, что у неё такой характер, а это роль удобной, которую ей выдали в детстве'],
+    rev: [],
+    faq: [
+      ['Я не стану эгоисткой?', 'Эгоистка это та, кто не чувствует других, а ты чувствуешь всех так сильно, что забываешь себя. Практика не делает тебя жёсткой, она дописывает тебя в твой же список'],
+      ['Что я почувствую в практике?', 'Ты встретишься с той, которая всегда старается, поблагодаришь её и снимешь эту роль, как тесную одежду. А под ней оказывается другая ты: живая, спонтанная, иногда дерзкая'],
+      ['Как часто слушать?', 'Каждый день. Роль снимается слоями, и с каждым разом становится свободнее'],
+      ['Сколько времени и как слушать?', '8 минут, в наушниках. Запись лежит в личном кабинете прямо в боте и остаётся у тебя навсегда']],
+    how: '8 минут в день, в наушниках'
+  },
+  legkost: {
+    name: '«Лёгкость»', gen: '«Лёгкость»', meta: ['10 минут', 'перед сном', 'навсегда твоя'], total: 10,
+    checks: ['Лежу с телефоном, а челюсть сжата', 'Включила сериал, а думаю о работе', 'Засыпаю после полуночи, прокручивая день', 'Отдых как будто надо заслужить'],
+    cnt: 'твоё тело разучилось отдыхать',
+    lead: 'Тело разучилось расслабляться и всё время готово к обороне', big: 'Его можно научить обратно',
+    items: [
+      ['что это', 'Гипноз на 10 минут моим голосом, лёжа, лучше перед сном. Уметь ничего не нужно, гипноз ведёт сам'],
+      ['что ты поймёшь', 'Что тебе на самом деле сейчас нужно: внутри есть момент, где ты спрашиваешь об этом себя, и первый ответ оказывается точным'],
+      ['к чему приходят', 'Уже с первого раза чувствуешь, как отпускает, и вечер заканчивается выдохом вместо прокрутки дня'],
+      ['почему это работает', 'Тело учится расслабляться повтором, как любому навыку, поэтому слушать можно хоть каждый вечер']],
+    notice: 'Отпускает уже с первого раза, и вечер заканчивается выдохом',
+    stTag: 'история одной девочки',
+    story: ['Она неделями засыпала после полуночи: лежит, а в голове прокрутка дня и разговоры, которые надо было закончить иначе', 'В выходные она честно пыталась отдыхать, включала сериал и ловила себя на том, что челюсть сжата, а рука тянется проверить рабочий чат', 'Однажды она включила «Лёгкость» вместо сериала и впервые за месяц уснула до двенадцати'],
+    rev: ['img/rev_legkost_1.jpg'],
+    faq: [
+      ['Я не умею расслабляться, у меня получится?', 'Уметь тут ничего не нужно: я веду голосом, а ты лежишь и слушаешь. Эта практика как раз для тех, кто не умеет отдыхать'],
+      ['А если я буду отвлекаться?', 'Это нормально, отвлекаются все. Состояние всё равно приходит'],
+      ['Как часто можно слушать?', 'Хоть каждый вечер'],
+      ['Когда и как слушать?', 'Лёжа, лучше вечером перед сном, 10 минут. Запись лежит в личном кабинете прямо в боте и остаётся у тебя навсегда']],
+    how: '10 минут лёжа, лучше перед сном'
+  },
+  energiya: {
+    name: '«Женская энергия»', gen: '«Женскую энергию»', meta: ['14 минут', 'каждый день', 'навсегда твоя'], total: 14,
+    checks: ['Устаю, даже если ничего не делала', 'Одеваюсь по принципу «что удобнее»', 'Слышу комплимент, а внутри ничего не отзывается', 'Хочу, чтобы заметили, а быть заметной сил нет'],
+    cnt: 'у тебя погасла энергия',
+    lead: 'Так бывает, когда гаснет энергия. Тело отдохнуло, а она осталась на нуле', big: 'Отпуском и сном её не поднять',
+    items: [
+      ['что это', '14 минут моим голосом: дыхание, работа с вниманием и встреча с твоей внутренней плохой девочкой, той, что разрешает себе хотеть'],
+      ['что ты поймёшь', 'Куда уходили твои силы и что живой ты бываешь без повода, без отпуска и без мужчины рядом'],
+      ['к чему приходят', 'Тело вспоминает, что значит хотеть: накраситься просто так, ответить так, как давно хотелось, выбрать себя. В конце я даю одно задание на три дня, и с него у девочек начинает двигаться то, что стояло месяцами'],
+      ['почему это работает', 'Состояние копится: с каждым разом оно держится дольше, поэтому практику слушают каждый день']],
+    notice: 'Захочется накраситься просто так, ответить так, как давно хотелось, и выбрать себя',
+    stTag: 'история Веры',
+    story: ['Вера записалась в зал, чтобы взбодриться, купила форму и третью неделю сидит там на скамейке с телефоном, потому что сил хватает только доехать', 'Она считает себя ленивой и ругает себя за это каждый вечер, хотя лень тут ни при чём: у неё упала энергия, а когда она на нуле, не помогают ни зал, ни кофе, ни «соберись»', 'Начинают с другого конца: сначала возвращают энергию, а зал, платья и всё остальное идут уже за ней'],
+    rev: ['img/rev_energiya_1.jpg', 'img/rev_energiya_2.jpg', 'img/rev_energiya_3.jpg'],
+    faq: [
+      ['А это точно мне поможет?', 'Скажу честно: за один раз жизнь не перевернётся. Это 14 минут в день, и с каждым разом состояние держится дольше. Но кое-что случается уже в первый вечер: тело вспоминает, что значит хотеть'],
+      ['Что за задание на три дня?', 'В конце практики я прошу сделать одно действие для своей внутренней женщины за три дня: новое бельё, красная помада, ответ, на который раньше не решалась. Когда ты делаешь это в жизни, вокруг тоже начинает меняться'],
+      ['Как часто слушать?', 'Каждый день. Состояние накапливается, и с каждым разом держится дольше'],
+      ['Сколько нужно времени и где слушать?', '14 минут, в наушниках, лёжа или сидя, как тебе удобно. Запись лежит в личном кабинете прямо в боте и остаётся у тебя навсегда']],
+    how: '14 минут в день, в наушниках'
+  }
+};
+
+/* Бесплатные практики: вопрос после прослушивания, слова Даши (ЧЕРНОВИК, до согласования с Юрой) и мостик к платной */
+const FREE = {
+  mozhno: {
+    name: '«МОЖНО»', prod: 'horoshaya_devochka', q: 'Что ты почувствовала, когда дослушала?',
+    a: ['Стало легче, я выдохнула', 'Поднялись слёзы или злость', 'Пока ничего особенного'],
+    r: ['Так тело отвечает, когда ему наконец разрешили. Запомни это ощущение и возвращайся в практику каждый день, с каждым разом оно держится дольше',
+        'Значит, практика дошла до места, где ты давно себе запрещала. Дай этому выйти, выпей воды и сегодня ничего от себя не требуй',
+        'В первый раз так бывает, особенно если ты слушала на бегу или привыкла всё держать под контролем. Включи её ещё раз вечером, лёжа и в наушниках, она твоя навсегда'],
+    bt: 'Почему разрешения хватает на один вечер',
+    bx: '«МОЖНО» даёт тебе разрешение. А завтра тебя снова попросят о неудобном, и ты скажешь «да мне не сложно». Отметь, что из этого про тебя',
+    diff: ['Чем она отличается от «МОЖНО»?', '«МОЖНО» даёт разрешение на сегодня. «Хорошая девочка» работает с ролью, из-за которой ты себе запрещаешь. Слушать их можно в один день']
+  },
+  giper: {
+    name: '«Гиперконтроль»', prod: 'horoshaya_devochka', q: 'Что ты почувствовала после практики?',
+    a: ['Отпустило, внутри стало тише', 'Отпустить было сложно', 'Пока ничего особенного'],
+    r: ['Так бывает, когда ты на четыре минуты перестаёшь всё держать. Включай практику каждый раз, когда ловишь себя на том, что проверяешь и перепроверяешь',
+        'Это честный ответ. Контроль годами был твоим способом чувствовать себя в безопасности, и за четыре минуты он не уходит. Практика короткая, включи её ещё раз',
+        'В первый раз так бывает. Практика короткая, включи её ещё раз, когда будешь одна и никуда не торопишься, она твоя навсегда'],
+    bt: 'Откуда берётся привычка всё держать',
+    bx: 'Всё контролируют обычно те, кто с детства отвечает за всех. Практика снимает напряжение сейчас, а привычка тянуть всё на себе остаётся. Отметь, что из этого про тебя',
+    diff: ['Чем она отличается от «Гиперконтроля»?', '«Гиперконтроль» снимает напряжение за четыре минуты. «Хорошая девочка» работает с ролью, из-за которой ты всё тянешь на себе. Слушать их можно в один день']
+  },
+  perednom: {
+    name: '«Перед сном»', prod: 'legkost', q: 'Как прошла ночь после практики?',
+    a: ['Уснула быстрее обычного', 'Уснула, но проснулась уставшей', 'Мысли всё равно крутились'],
+    r: ['Значит, твоё тело ещё помнит, как отпускать. Включай практику каждый вечер, она остаётся у тебя навсегда',
+        'Так бывает, когда ты спишь, а напряжение остаётся в теле до утра. Спала ты достаточно, просто тело за ночь так и не расслабилось',
+        'Голова не выключается по команде, особенно если ты весь день была собрана. Сегодня включи практику, когда уже погасишь свет и отложишь телефон'],
+    bt: 'Почему одного вечера мало',
+    bx: '«Перед сном» помогает уснуть сегодня. А тело, которое весь день готово к обороне, завтра соберётся снова. Отметь, что из этого про тебя',
+    diff: ['Чем она отличается от «Перед сном»?', '«Перед сном» помогает уснуть. «Лёгкость» это гипноз, который учит тело расслабляться, и включать её можно в любой вечер, когда внутри всё сжато']
+  },
+  tasamaya: {
+    name: '«Я та самая»', prod: 'energiya', q: 'Что ты почувствовала после практики?',
+    a: ['Появился настрой, захотелось собраться', 'Слова хорошие, но я в них не верю', 'Пока ничего особенного'],
+    r: ['Запомни это состояние. Включай практику каждое утро, пока собираешься, с каждым разом оно держится дольше',
+        'Это честный ответ, и так отвечают многие. Слова ложатся туда, где есть энергия, а когда она на нуле, они остаются словами',
+        'В первый раз так бывает. Включи её завтра утром, пока собираешься, она твоя навсегда'],
+    bt: 'Почему настрой держится до обеда',
+    bx: '«Я та самая» даёт настрой на утро. К вечеру сил снова нет, потому что настрой закончился, а энергия так и осталась на нуле. Отметь, что из этого про тебя',
+    diff: ['Чем она отличается от «Я та самая»?', '«Я та самая» это настрой на утро. «Женская энергия» поднимает сами силы: дыхание, работа с вниманием и встреча с твоей внутренней плохой девочкой']
+  }
+};
+
+const tg = window.Telegram && Telegram.WebApp;
+const init = tg && tg.initData || '';
+const qs = new URLSearchParams(location.search);
+const K = FREE[qs.get('k')] ? qs.get('k') : 'mozhno';
+const F = FREE[K], P = PROD[F.prod];
+const DEMO = !init && (qs.has('demo') || /^(localhost|127\.0\.0\.1)$/.test(location.hostname));
+let D = null, feel = 0;
+const $ = id => document.getElementById(id);
+const rub = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' ₽';
+const el = (t, c, h) => { const e = document.createElement(t); if (c) e.className = c; if (h != null) e.textContent = h; return e; };
+if (tg) { try { tg.ready(); tg.expand(); tg.setHeaderColor && tg.setHeaderColor('#2a1216'); tg.setBackgroundColor && tg.setBackgroundColor('#2a1216'); } catch (e) {} }
+function hit(e) { if (!init) return; try { fetch(API + '/api/pr?k=' + K + '&ev=' + e, {headers: {'X-Init-Data': init}, keepalive: true}); } catch (x) {} }
+
+/* статичное содержимое */
+$('hero').style.backgroundImage = "url('img/" + F.prod + ".jpg')";
+$('h-tag').textContent = 'ты послушала ' + F.name;
+$('h-q').textContent = F.q;
+F.a.forEach((t, i) => { const b = el('button'); b.append(el('i'), el('span', '', t)); b.addEventListener('click', () => pick(i + 1, true)); $('feel').append(b); });
+$('b-title').textContent = F.bt; $('b-text').textContent = F.bx;
+P.checks.forEach(t => { const l = el('label'); const c = el('input'); c.type = 'checkbox'; l.append(c, el('i'), el('span', '', t)); c.addEventListener('change', () => { l.classList.toggle('on', c.checked); count(); }); $('chk').append(l); });
+$('s-lead').textContent = P.lead; $('s-big').textContent = P.big;
+$('p-name').textContent = P.name;
+P.meta.forEach(m => $('p-meta').append(el('span', '', m)));
+P.items.forEach(([a, b]) => { const d = el('div', 'it'); d.append(el('small', '', a), el('span', '', b)); $('p-items').append(d); });
+$('pl-t').textContent = P.name + ', фрагмент'; $('pl-s').textContent = 'минута из ' + P.total;
+$('n-text').textContent = P.notice;
+$('st-tag').textContent = P.stTag; P.story.forEach(t => $('st-text').append(el('p', '', t)));
+if (P.rev.length) { $('rev').style.display = ''; P.rev.forEach(s => { const i = new Image(); i.loading = 'lazy'; i.src = s; i.alt = ''; $('rev-img').append(i); }); }
+[F.diff].concat(P.faq).forEach(([q, a]) => { const d = el('details'); d.append(el('summary', '', q), el('p', '', a)); d.addEventListener('toggle', () => { if (d.open && !faqHit) { faqHit = 1; hit('faq'); } }); $('faq').append(d); });
+$('pr-nm').textContent = 'Практика ' + P.name; $('pr-how').textContent = P.how;
+let faqHit = 0, chkHit = 0;
+
+function count() {
+  const n = document.querySelectorAll('#chk input:checked').length;
+  $('cnt').innerHTML = n >= 2 ? 'Отмечено ' + n + ' из 4: <b>' + P.cnt + '</b>' : n === 1 ? 'Отмечено 1 из 4' : '';
+  if (n && !chkHit) { chkHit = 1; hit('chk'); }
+}
+function pick(n, byUser) {
+  feel = n;
+  [...$('feel').children].forEach((b, i) => b.classList.toggle('on', i === n - 1));
+  $('feel').classList.add('done');
+  $('d-text').textContent = F.r[n - 1];
+  const first = !document.body.classList.contains('open');
+  document.body.classList.add('open');
+  if (byUser) { hit('f' + n); try { localStorage.setItem('pr_' + K, n); } catch (e) {} try { tg && tg.HapticFeedback && tg.HapticFeedback.selectionChanged(); } catch (e) {} }
+  if (first) { watch(); if (byUser) setTimeout(() => document.querySelector('.dasha').scrollIntoView({behavior: 'smooth', block: 'center'}), 80); }
+}
+function watch() {
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold: .12});
+  document.querySelectorAll('.rv').forEach(x => io.observe(x));
+  const st = new IntersectionObserver(es => es.forEach(e => $('stick').classList.toggle('show', !e.isIntersecting && scrollY > 500)), {threshold: .2});
+  st.observe($('price-blk'));
+  addEventListener('scroll', () => { if (scrollY > 500 && !$('stick').dataset.s) { $('stick').dataset.s = 1; const r = $('price-blk').getBoundingClientRect(); if (r.top > innerHeight || r.bottom < 0) $('stick').classList.add('show'); } }, {passive: true});
+}
+function paint() {
+  if (!D) return;
+  document.body.classList.toggle('is-owned', !!D.owned);
+  if (D.nabor) { $('pr-nm').textContent = 'Эта практика входит в набор «Верни себя»'; $('pr-n').style.fontSize = '0'; document.querySelector('.price .t').textContent = 'вместе с гипнозом «Отвязка» и гайдом «7 шагов»'; document.querySelector('.price .buy').textContent = 'Посмотреть набор'; document.querySelector('.how').style.display = 'none'; $('sbtn').textContent = 'Посмотреть набор «Верни себя»'; return; }
+  $('pr-n').textContent = rub(D.price);
+  if (D.price < D.full) { $('pr-full').style.display = 'block'; $('pr-full').textContent = rub(D.full); }
+  $('sbtn').textContent = 'Забрать ' + P.gen + ' за ' + rub(D.price);
+  if (D.paket) { $('pk').style.display = 'block'; $('pk-text').textContent = '«Женская энергия», «Отвязка», «Хорошая девочка» и «Лёгкость» за ' + rub(D.paket.price) + ' вместо ' + rub(D.paket.full) + '. Все четыре остаются у тебя навсегда'; $('pk-btn').textContent = 'Забрать все четыре за ' + rub(D.paket.price); }
+}
+async function load() {
+  let saved = 0; try { saved = +localStorage.getItem('pr_' + K) || 0; } catch (e) {}
+  if (DEMO) { D = {price: {horoshaya_devochka: 333, legkost: 333, energiya: 222}[F.prod], full: 0, pay: '#', app: '/app/', audio: '', feel: +qs.get('f') || 0, paket: qs.has('pk') ? {price: 1555, full: 1665, pay: '#'} : null}; D.full = D.price; }
+  else if (!init) { document.body.classList.add('no-tg'); $('pr-n').textContent = '…'; $('sbtn').textContent = 'Открыть в боте'; }
+  else {
+    try { const r = await fetch(API + '/api/pr?k=' + K, {headers: {'X-Init-Data': init}}); if (!r.ok) throw 0; D = await r.json(); }
+    catch (e) { $('pr-n').textContent = '…'; }
+  }
+  paint();
+  const f = (D && D.feel) || saved;
+  if (f >= 1 && f <= 3) pick(f, false);
+}
+document.querySelectorAll('[data-pay]').forEach(b => b.addEventListener('click', () => {
+  if (!D) { if (!init) location.href = 'https://t.me/shkapulyaa_bot?start=p_' + K; return; }
+  if (D.nabor) { hit('nabor'); location.href = 'https://shkapulya.ru/nabor/'; return; }
+  const pk = b.dataset.pay === 'k' && D.paket;
+  hit(pk ? 'paypk' : 'pay');
+  location.href = pk ? D.paket.pay : D.pay;
+}));
+document.querySelectorAll('[data-cab]').forEach(b => b.addEventListener('click', () => { hit('cab'); location.href = (D && D.app) || 'https://shkapulya.ru/app/'; }));
+(() => {
+  const p = $('pl'), a = new Audio(); a.preload = 'none';
+  a.addEventListener('timeupdate', () => { if (a.duration) p.querySelector('.bar i').style.width = (a.currentTime / a.duration * 100) + '%'; });
+  a.addEventListener('ended', () => { p.classList.remove('on'); p.querySelector('.bar i').style.width = '0'; });
+  p.addEventListener('click', () => {
+    if (!D || !D.audio) { if (!init && !DEMO) alert('Записи открываются внутри бота'); return; }
+    if (!a.src) { a.src = D.audio; hit('play'); }
+    if (a.paused) { a.play(); p.classList.add('on'); } else { a.pause(); p.classList.remove('on'); }
+  });
+})();
+load();
+</script>
+</body>
+</html>
