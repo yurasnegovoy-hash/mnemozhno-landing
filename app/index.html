@@ -254,7 +254,9 @@ function audioItem(a, own, mark) {
 
 function render(d) {
   document.getElementById('hello').textContent = d.name ? `привет, ${d.name} 🤍` : 'привет 🤍';
-  let html = d.kurs ? kursBlock(d.kurs) : offerBlock(d.offer || []);
+  const WHEN = {mozhno: '9 минут · когда всем должна и ничего себе не разрешаешь', tasamaya: '10 минут · утром, пока собираешься', perednom: '11 минут · когда уже легла и погасила свет', samokontrol: '4 минуты · когда всё держишь на себе'};
+  const giftsHtml = d.gifts.length ? `<section><h2>Мои бесплатные практики</h2><div class="list">${d.gifts.map(g => audioItem(Object.assign({}, g, {sub: WHEN[g.key] || g.sub, title: g.key === 'samokontrol' ? 'Гиперконтроль' : g.title}), true, 'подарок')).join('')}</div></section>` : '';
+  let html = d.kurs ? kursBlock(d.kurs) : giftsHtml;
   const own = d.practices.filter(p => p.own), rest = d.practices.filter(p => !p.own);
   if (d.kurs) {
     const kp = d.kurs.days.filter(x => (x.kind || '').startsWith('практика'));
@@ -266,7 +268,7 @@ function render(d) {
   if (rest.length) html += `<section><h2>${own.length ? 'Другие практики Даши' : 'Практики Даши'}</h2>
     <p class="small" style="margin:-6px 0 12px">покупаются один раз и остаются у тебя навсегда</p>
     <div class="list">${rest.map(p => audioItem(p, false)).join('')}</div></section>`;
-  if (d.gifts.length) html += `<section><h2>Подарки</h2><div class="list">${d.gifts.map(g => audioItem(g, true, 'подарок')).join('')}</div></section>`;
+  if (d.kurs) html += giftsHtml; else html += offerBlock(d.offer || []);
   if (d.club) html += `<section><div class="card center"><div class="script">FEMININE CLUB</div><p class="small">ты внутри клуба</p><button class="btn" data-link="${esc(d.club.link)}">открыть клуб</button></div></section>`;
   html += `<footer><button class="btn ghost" data-link="${esc(d.dasha)}">написать Даше</button></footer>`;
   app.innerHTML = html;
