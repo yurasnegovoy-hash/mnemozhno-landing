@@ -156,7 +156,7 @@
   .stick .in { max-width:520px; margin:0 auto; }
   .stick button { display:block; width:100%; border:0; background:var(--gold); color:var(--bg); border-radius:14px; padding:16px; font:inherit; font-weight:800; font-size:16.5px; cursor:pointer; }
   .owned { display:none; }
-  body.is-owned .price, body.is-owned .stick, body.is-owned .pk { display:none !important; }
+  body.is-owned .price, body.is-owned .stick, body.is-owned #pk { display:none !important; }
   body.is-owned .owned { display:block; }
   body.no-tg .buy, body.no-tg .stick button { background:#5a4a4c; color:#d9cfd0; }
 </style>
@@ -224,6 +224,8 @@
     </div>
 
     <div class="pk rv" id="pk"><div class="tag">или сразу все четыре</div><p id="pk-text"></p><button data-pay="k" id="pk-btn"></button></div>
+
+    <div class="pk rv" id="ik" style="display:block"><div class="tag">или пройди это глубже</div><p id="ik-text"></p><button id="ik-btn">Программа интенсива, от 990 ₽</button></div>
 
     <div class="blk owned"><h3>Эта практика уже твоя 🤍</h3><p>Она лежит в личном кабинете</p><button class="buy" data-cab style="background:var(--gold);color:var(--bg)">Открыть кабинет</button></div>
 
@@ -450,6 +452,8 @@ document.querySelectorAll('[data-pay]').forEach(b => b.addEventListener('click',
   hit(pk ? 'paypk' : 'pay');
   location.href = pk ? D.paket.pay : D.pay;
 }));
+$('ik-text').textContent = 'Практика даёт это состояние на вечер. Интенсив «МНЕ МОЖНО» за 7 вечеров убирает причину: 4 видеоурока, 3 практики и рабочая тетрадь';
+$('ik-btn').addEventListener('click', () => { hit('kurs'); location.href = '/i/?k=' + K; });
 document.querySelectorAll('[data-cab]').forEach(b => b.addEventListener('click', () => { hit('cab'); location.href = (D && D.app) || 'https://shkapulya.ru/app/'; }));
 (() => {
   const p = $('pl'), a = new Audio(); a.preload = 'none';

@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Интенсив «МНЕ МОЖНО» · Шкапуля</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<meta name="theme-color" content="#2a1216">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#2a1216; --card:rgba(255,247,241,.07); --line:rgba(255,247,241,.14); --gold:#f3c66b; --cream:#fff7f1; --muted:rgba(255,247,241,.72); --wine:#7a1f32; }
+  * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html, body { margin:0; background:var(--bg); color:var(--cream); }
+  body { font-family:'Manrope', system-ui, sans-serif; font-weight:500; font-size:16px; line-height:1.45; padding-bottom:calc(104px + env(safe-area-inset-bottom)); }
+  .wrap { max-width:520px; margin:0 auto; }
+  .hero { position:relative; height:92vw; max-height:480px; background:#3a1a20 url('/p/img/energiya.jpg') center top/cover; }
+  .hero:after { content:""; position:absolute; inset:0; background:linear-gradient(180deg, rgba(42,18,22,.05) 20%, rgba(42,18,22,.8) 66%, var(--bg) 100%); }
+  .hero .in { position:absolute; left:20px; right:20px; bottom:10px; z-index:2; }
+  .tag { font-weight:800; font-size:11px; letter-spacing:.18em; text-transform:uppercase; color:var(--gold); margin-bottom:8px; }
+  h1 { font-weight:700; font-size:28px; line-height:1.14; letter-spacing:-.01em; margin:0; text-wrap:balance; }
+  h1 em { font-style:normal; color:var(--gold); }
+  h2 { font-weight:700; font-size:23px; line-height:1.16; margin:0 0 8px; text-wrap:balance; }
+  .blk { margin:14px 14px 0; background:var(--card); border-radius:20px; padding:18px; }
+  .blk p { margin:0; color:var(--muted); }
+  .blk p + p { margin-top:10px; }
+  .dasha { margin:8px 14px 0; padding:16px 18px 18px; border-radius:20px; background:linear-gradient(160deg, rgba(243,198,107,.2), rgba(243,198,107,.07)); }
+  .dasha .who { display:flex; align-items:center; gap:10px; margin-bottom:10px; }
+  .dasha .who span { width:34px; height:34px; border-radius:50%; background:var(--gold); color:var(--bg); font-weight:800; font-size:16px; display:grid; place-items:center; }
+  .dasha .who b { font-weight:700; font-size:14.5px; }
+  .dasha .who small { display:block; font-weight:500; font-size:12.5px; color:var(--muted); }
+  .dasha p { margin:0; font-size:17px; line-height:1.42; }
+  .meta { display:flex; flex-wrap:wrap; gap:6px; margin-top:12px; }
+  .meta span { font-weight:700; font-size:12.5px; padding:6px 11px; border-radius:99px; background:rgba(255,247,241,.12); }
+  .say { margin:26px 22px 8px; }
+  .say p { margin:0; font-size:19px; line-height:1.35; }
+  .say strong { display:block; margin-top:12px; font-weight:800; font-size:30px; line-height:1.06; text-transform:uppercase; color:var(--gold); text-wrap:balance; }
+
+  .days { margin:14px 0 0; padding:0 14px; display:grid; gap:10px; }
+  .day { display:flex; gap:14px; background:var(--card); border-radius:18px; padding:12px; align-items:stretch; }
+  .day img { flex:none; width:84px; height:104px; object-fit:cover; object-position:right center; border-radius:12px; background:#3a1a20; }
+  .day .tx { flex:1; min-width:0; display:flex; flex-direction:column; justify-content:center; }
+  .day small { font-weight:800; font-size:10.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--gold); }
+  .day b { display:block; font-weight:700; font-size:16px; line-height:1.22; margin:3px 0 4px; }
+  .day span { font-size:13.5px; line-height:1.35; color:var(--muted); }
+  .pl { display:flex; align-items:center; gap:12px; background:rgba(255,247,241,.1); border-radius:16px; padding:12px 14px; margin-top:10px; cursor:pointer; user-select:none; }
+  .pl .bt { flex:none; width:48px; height:48px; border-radius:50%; background:var(--gold); position:relative; }
+  .pl .bt:after { content:""; position:absolute; left:19px; top:14px; border-left:15px solid var(--bg); border-top:10px solid transparent; border-bottom:10px solid transparent; }
+  .pl.on .bt:after { left:16px; top:15px; width:5px; height:18px; border:0; border-left:5px solid var(--bg); border-right:5px solid var(--bg); }
+  .pl .tx { flex:1; min-width:0; }
+  .pl b { display:block; font-weight:700; font-size:15.5px; line-height:1.2; }
+  .pl span { font-size:13px; color:var(--muted); }
+  .pl .bar { height:4px; border-radius:2px; background:rgba(255,247,241,.2); margin-top:8px; overflow:hidden; }
+  .pl .bar i { display:block; height:4px; width:0; background:var(--gold); }
+  .quote { margin:14px 14px 0; border-radius:20px; padding:22px 20px; background:linear-gradient(160deg, rgba(243,198,107,.2), rgba(243,198,107,.06)); }
+  .quote p { margin:0; font-weight:700; font-size:21px; line-height:1.24; text-wrap:balance; }
+  .quote small { display:block; margin-top:10px; font-size:13.5px; color:var(--muted); }
+
+  details { border-top:1px solid var(--line); padding:13px 0; }
+  details:first-of-type { border-top:0; padding-top:2px; }
+  details:last-of-type { padding-bottom:2px; }
+  summary { list-style:none; cursor:pointer; font-weight:600; font-size:16px; display:flex; justify-content:space-between; gap:12px; }
+  summary::-webkit-details-marker { display:none; }
+  summary:after { content:"+"; color:var(--gold); font-weight:700; }
+  details[open] summary:after { content:"−"; }
+  details p { margin:8px 0 0; color:var(--muted); font-size:15px; }
+
+  .tariffs { margin:14px 14px 0; display:grid; gap:10px; }
+  .tf { background:var(--card); border:1px solid var(--line); border-radius:20px; padding:18px; }
+  .tf.main { background:#fbf3ee; color:#3a1a22; border:0; }
+  .tf .top { display:flex; justify-content:space-between; align-items:baseline; gap:10px; }
+  .tf b { font-weight:800; font-size:20px; }
+  .tf .n { font-weight:800; font-size:26px; white-space:nowrap; }
+  .tf.main .n { color:var(--wine); font-size:34px; }
+  .tf p { margin:6px 0 12px; font-size:14.5px; color:var(--muted); }
+  .tf.main p { color:#5a3a40; }
+  .tf button { display:block; width:100%; border:1px solid var(--gold); background:transparent; color:var(--gold); border-radius:14px; padding:14px; font:inherit; font-weight:700; font-size:16px; cursor:pointer; }
+  .tf.main button { border:0; background:var(--wine); color:var(--cream); padding:16px; font-size:17px; }
+  .pick { display:inline-block; font-weight:800; font-size:10.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--wine); margin-bottom:6px; }
+  .cab { display:block; width:calc(100% - 28px); margin:16px 14px 0; border:0; background:transparent; color:var(--muted); font:inherit; font-weight:600; font-size:15px; text-decoration:underline; text-underline-offset:4px; padding:10px; cursor:pointer; }
+  .stick { position:fixed; left:0; right:0; bottom:0; padding:12px 14px calc(14px + env(safe-area-inset-bottom)); background:linear-gradient(180deg, rgba(42,18,22,0), var(--bg) 36%); z-index:5; transform:translateY(110%); transition:transform .35s ease; }
+  .stick.show { transform:none; }
+  .stick .in { max-width:520px; margin:0 auto; }
+  .stick button { display:block; width:100%; border:0; background:var(--gold); color:var(--bg); border-radius:14px; padding:16px; font:inherit; font-weight:800; font-size:16.5px; cursor:pointer; }
+  .rv { opacity:0; transform:translateY(18px); transition:opacity .6s ease, transform .6s ease; }
+  .rv.in { opacity:1; transform:none; }
+  @media (prefers-reduced-motion: reduce) { .rv { opacity:1; transform:none; transition:none; } }
+  .err { display:none; margin:10px 14px 0; font-size:14px; color:#ffb4a8; text-align:center; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero"><div class="in"><div class="tag">интенсив «мне можно»</div><h1>7 вечеров, чтобы перестать <em>заслуживать</em> любовь, отдых и внимание</h1></div></div>
+
+  <div class="dasha"><div class="who"><span>Д</span><b>Даша<small>гипнолог и энергодиагност</small></b></div><p id="bridge"></p></div>
+
+  <div class="blk rv">
+    <div class="tag">что это</div>
+    <h2>Один вечер это урок или практика и пара строк в тетради</h2>
+    <p>Мы идём маленькими шагами каждый вечер. Пропущенный вечер не сгорает, и всё остаётся у тебя навсегда</p>
+    <div class="meta"><span>7 вечеров</span><span>4 видеоурока</span><span>3 практики</span><span>рабочая тетрадь</span></div>
+  </div>
+
+  <div class="say rv"><p>Практики возвращают тебе силы</p><strong>Интенсив убирает причину, по которой ты их раздаёшь</strong></div>
+
+  <div class="blk rv"><div class="tag">что ты поймёшь</div><p>Откуда взялось правило «сначала заслужи» и где оно управляет твоими отношениями, деньгами и отдыхом</p></div>
+
+  <div class="blk rv" style="background:none;padding:6px 6px 0"><div class="tag">программа по вечерам</div></div>
+  <div class="days" id="days"></div>
+
+  <div class="blk rv" id="frag">
+    <div class="tag">послушай, как это звучит</div>
+    <div class="pl" data-src="media/praktika6.mp3" data-ev="iplay"><div class="bt"></div><div class="tx"><b>Практика «Мне можно быть женщиной»</b><span>фрагмент, минута из вечера 6</span><div class="bar"><i></i></div></div></div>
+  </div>
+
+  <div class="quote rv"><div class="tag">что пишут участницы</div><p>«Как будто по всем больным точкам прошлись и показали их»</p></div>
+
+  <div class="blk rv"><div class="tag">частые вопросы</div><div id="faq"></div></div>
+
+  <div class="blk rv" style="background:none;padding:10px 6px 0" id="tf-head"><div class="tag">выбери свой тариф</div></div>
+  <div class="tariffs" id="tariffs"></div>
+  <div class="err" id="err"></div>
+
+  <button class="cab" id="cab">Мои практики в кабинете</button>
+</div>
+<div class="stick" id="stick"><div class="in"><button id="sbtn">Выбрать тариф, от 990 ₽</button></div></div>
+
+<script>
+const API = 'https://200-165-230-69.sslip.io';
+const tg = window.Telegram && Telegram.WebApp;
+const init = tg && tg.initData || '';
+const qs = new URLSearchParams(location.search);
+const K = ['mozhno', 'giper', 'perednom', 'tasamaya'].includes(qs.get('k')) ? qs.get('k') : 'mozhno';
+const $ = id => document.getElementById(id);
+const el = (t, c, h) => { const e = document.createElement(t); if (c) e.className = c; if (h != null) e.textContent = h; return e; };
+if (tg) { try { tg.ready(); tg.expand(); tg.setHeaderColor && tg.setHeaderColor('#2a1216'); tg.setBackgroundColor && tg.setBackgroundColor('#2a1216'); } catch (e) {} }
+function hit(e) { if (!init) return; try { fetch(API + '/api/pr?k=' + K + '&ev=' + e, {headers: {'X-Init-Data': init}, keepalive: true}); } catch (x) {} }
+
+/* мостик от практики, с которой она пришла. Первая фраза согласована Юрой 02.12, продолжения ЧЕРНОВИК */
+const BR = {
+  mozhno: 'Практика «МОЖНО» даёт это состояние на вечер. Интенсив за 7 вечеров убирает причину, по которой ты себе не разрешаешь',
+  giper: 'Практика «Гиперконтроль» отпускает хватку на вечер. Интенсив за 7 вечеров убирает причину, по которой ты всё держишь на себе, третий вечер целиком про это',
+  perednom: 'Практика «Перед сном» помогает уснуть сегодня. Интенсив за 7 вечеров убирает причину, по которой отдых приходится заслуживать',
+  tasamaya: 'Практика «Я та самая» даёт настрой на утро. Интенсив за 7 вечеров убирает причину, по которой он заканчивается к обеду'
+};
+$('bridge').textContent = BR[K];
+
+const DAYS = [
+  ['урок', 'Куда за всеми делами делась ты сама', 'Откуда контроль, тревога и вина за отдых. В тетрадь: что меня наполняет и что выматывает'],
+  ['практика лёжа', 'Мне можно отпустить', 'Включи, когда никто не дёргает, в наушниках. В тетрадь: что и кого я отпускаю'],
+  ['урок', 'Гиперконтроль: почему ты всё держишь на себе', 'Где контроль путается с ответственностью и при чём тут твоя энергия'],
+  ['практика лёжа', 'Мне можно любить себя любой', 'В тетрадь: три вещи, за которые я себя благодарю'],
+  ['урок', 'Мне можно хотеть', 'Как снова начать хотеть для себя. Задание: одна вещь только для удовольствия'],
+  ['практика лёжа', 'Мне можно быть женщиной', 'Ложишься и замечаешь приятное: тёплый плед, как отпускают плечи, тепло в теле'],
+  ['итог', 'Моё «можно» на месяц', 'Сравниваешь цифру первого и седьмого вечера и выбираешь три маленьких шага на 30 дней']
+];
+DAYS.forEach(([kind, name, text], i) => {
+  const d = el('div', 'day rv'), im = new Image(); im.loading = 'lazy'; im.alt = ''; im.src = '/app/covers/d' + (i + 1) + '.jpg';
+  const tx = el('div', 'tx'); tx.append(el('small', '', 'вечер ' + (i + 1) + ' · ' + kind), el('b', '', name), el('span', '', text));
+  d.append(im, tx); $('days').append(d);
+});
+let faqHit = 0;
+[['Когда мне это проходить, я и так ничего не успеваю?', 'Один вечер интенсива это урок или практика и пара строк в тетради. Пропустила вечер, ничего не сгорает, всё ждёт тебя в кабинете. Если сил совсем нет, начни с тарифа «Сама» и иди в своём темпе'],
+ ['Что внутри?', '7 вечеров, 4 видеоурока, 3 практики и рабочая тетрадь. Каждый вечер я присылаю в бота материал на сегодня, и всё остаётся у тебя навсегда'],
+ ['Какой тариф выбрать?', '«Сама» за 990 ₽, если хочешь идти в своём темпе. «Вместе» за 1 990 ₽, если важно проходить не одной: там чат участниц, и я каждый вечер спрашиваю, как ты. «С Дашей» за 4 990 ₽, если нужна моя личная работа с тобой'],
+ ['Чем отличается тариф «С Дашей»?', 'В нём личный чат со мной на все 7 вечеров и наша сессия на 90 минут один на один. Отдельно моя личная сессия стоит 9 990 ₽, а в этом тарифе она уже внутри']
+].forEach(([q, a]) => { const d = el('details'); d.append(el('summary', '', q), el('p', '', a)); d.addEventListener('toggle', () => { if (d.open && !faqHit) { faqHit = 1; hit('ifaq'); } }); $('faq').append(d); });
+
+const TF = [['mozhno_sama', 'Сама', '990 ₽', 'Уроки и практики в своём темпе', 1], ['mozhno_vmeste', 'Вместе', '1 990 ₽', 'Плюс чат участниц, я на связи каждый вечер', 0], ['mozhno_s_dashey', 'С Дашей', '4 990 ₽', 'Плюс личный чат со мной и наша сессия на 90 минут', 0]];
+async function buy(code, b) {
+  if (!init) { location.href = 'https://t.me/shkapulyaa_bot?start=' + code; return; }
+  hit('ipay'); b.disabled = true; const was = b.textContent; b.textContent = 'Открываю оплату…';
+  try {
+    const r = await fetch(API + '/api/kurs_link', {method: 'POST', headers: {'X-Init-Data': init, 'Content-Type': 'application/json'}, body: JSON.stringify({product: code, from: 'ipage'})});
+    const j = await r.json();
+    if (j.url || j.bot) { location.href = j.url || j.bot; return; }
+    $('err').style.display = 'block'; $('err').textContent = j.error === 'owned' ? 'Этот тариф уже твой, он лежит в кабинете' : 'Не получилось открыть оплату, попробуй ещё раз';
+  } catch (e) { try { tg.openTelegramLink('https://t.me/shkapulyaa_bot?start=' + code); tg.close(); return; } catch (x) { location.href = 'https://t.me/shkapulyaa_bot?start=' + code; return; } }
+  b.disabled = false; b.textContent = was;
+}
+TF.forEach(([code, name, price, sub, main]) => {
+  const t = el('div', 'tf rv' + (main ? ' main' : ''));
+  if (main) t.append(el('span', 'pick', 'с него начинают'));
+  const top = el('div', 'top'); top.append(el('b', '', name), el('span', 'n', price));
+  const b = el('button', '', main ? 'Начать за ' + price : 'Выбрать «' + name + '»'); b.addEventListener('click', () => buy(code, b));
+  t.append(top, el('p', '', sub), b); $('tariffs').append(t);
+});
+$('sbtn').addEventListener('click', () => $('tf-head').scrollIntoView({behavior: 'smooth', block: 'start'}));
+$('cab').addEventListener('click', () => { location.href = 'https://shkapulya.ru/app/'; });
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold: .1});
+document.querySelectorAll('.rv').forEach(x => io.observe(x));
+let tfSeen = false;
+new IntersectionObserver(es => es.forEach(e => { tfSeen = e.isIntersecting; $('stick').classList.toggle('show', !tfSeen && scrollY > 400); }), {threshold: .05}).observe($('tariffs'));
+addEventListener('scroll', () => $('stick').classList.toggle('show', !tfSeen && scrollY > 400), {passive: true});
+let cur = null;
+document.querySelectorAll('.pl').forEach(p => {
+  const a = new Audio(); a.preload = 'none'; p._a = a;
+  a.addEventListener('timeupdate', () => { if (a.duration) p.querySelector('.bar i').style.width = (a.currentTime / a.duration * 100) + '%'; });
+  a.addEventListener('ended', () => { p.classList.remove('on'); p.querySelector('.bar i').style.width = '0'; });
+  p.addEventListener('click', () => {
+    if (!a.src) { a.src = p.dataset.src; hit(p.dataset.ev); }
+    if (cur && cur !== p) { cur._a.pause(); cur.classList.remove('on'); }
+    if (a.paused) { a.play(); p.classList.add('on'); cur = p; } else { a.pause(); p.classList.remove('on'); }
+  });
+});
+hit('iopen');
+</script>
+</body>
+</html>
