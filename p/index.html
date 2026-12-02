@@ -49,6 +49,30 @@
   .dasha .who small { display:block; font-weight:500; font-size:12.5px; color:var(--muted); }
   .dasha p { margin:0; font-size:17px; line-height:1.42; }
 
+  .listen { display:none; margin:6px 14px 0; }
+  body.lmode .listen { display:block; }
+  body.lmode .feel, body.lmode .own, body.lmode .hint { display:none; }
+  .lhow { display:grid; gap:7px; margin:0 6px 14px; color:var(--muted); font-size:15.5px; }
+  .lhow div { display:flex; gap:10px; align-items:baseline; }
+  .lhow div:before { content:""; flex:none; width:6px; height:6px; border-radius:50%; background:var(--gold); transform:translateY(-2px); }
+  .lp { background:var(--card); border:1px solid var(--line); border-radius:22px; padding:18px; display:flex; align-items:center; gap:16px; cursor:pointer; user-select:none; }
+  .lp .bt { flex:none; width:68px; height:68px; border-radius:50%; background:var(--gold); position:relative; }
+  .lp .bt:after { content:""; position:absolute; left:27px; top:20px; border-left:21px solid var(--bg); border-top:14px solid transparent; border-bottom:14px solid transparent; }
+  .lp.on .bt:after { left:23px; top:21px; width:7px; height:26px; border:0; border-left:7px solid var(--bg); border-right:7px solid var(--bg); }
+  .lp .tx { flex:1; min-width:0; }
+  .lp b { display:block; font-weight:700; font-size:18px; line-height:1.2; }
+  .lp span { font-size:13.5px; color:var(--muted); }
+  .lp .bar { height:5px; border-radius:3px; background:rgba(255,247,241,.2); margin-top:10px; overflow:hidden; }
+  .lp .bar i { display:block; height:5px; width:0; background:var(--gold); }
+  .ldone { display:block; width:100%; margin-top:12px; border:1px solid var(--gold); background:transparent; color:var(--gold); border-radius:14px; padding:15px; font:inherit; font-weight:700; font-size:16.5px; cursor:pointer; transition:background .3s, color .3s; }
+  .ldone.hot { background:var(--gold); color:var(--bg); }
+  .lnote { margin:14px 6px 0; font-size:14px; color:rgba(255,247,241,.6); }
+  .mine { display:grid; gap:8px; margin:4px 0 12px; }
+  .mine div { display:flex; align-items:center; gap:12px; background:rgba(255,247,241,.07); border-radius:14px; padding:12px 14px; font-weight:600; font-size:15.5px; }
+  .mine div i { flex:none; width:22px; height:22px; border-radius:50%; border:2px solid rgba(255,247,241,.35); position:relative; }
+  .mine div.ok i { background:var(--gold); border-color:var(--gold); }
+  .mine div.ok i:after { content:""; position:absolute; left:6px; top:2px; width:5px; height:10px; border:solid var(--bg); border-width:0 2.5px 2.5px 0; transform:rotate(45deg); }
+  .mine div small { margin-left:auto; font-weight:500; font-size:13px; color:var(--muted); }
   .rest { display:none; }
   body.open .rest { display:block; }
   .rv { opacity:0; transform:translateY(18px); transition:opacity .6s ease, transform .6s ease; }
@@ -141,6 +165,13 @@
 <div class="wrap">
   <div class="hero" id="hero"><div class="in"><div class="tag" id="h-tag"></div><h1 id="h-q"></h1></div></div>
 
+  <div class="listen">
+    <div class="lhow" id="l-how"></div>
+    <div class="lp" id="lp"><div class="bt"></div><div class="tx"><b id="lp-t"></b><span id="lp-s"></span><div class="bar"><i></i></div></div></div>
+    <button class="ldone" id="l-done">Я послушала</button>
+    <p class="lnote">Практика лежит в твоём кабинете в этом боте и остаётся у тебя навсегда. Закрепи бота, чтобы возвращаться к ней в любой день</p>
+  </div>
+
   <div class="feel" id="feel"></div>
   <button class="own" id="own">Расскажу своими словами</button>
   <div class="hint">Нажми на свой вариант, я отвечу. Или напиши мне своими словами либо запиши голосовое в бота, я послушаю</div>
@@ -148,6 +179,13 @@
   <div class="dasha"><div class="who"><span>Д</span><b>Даша<small>гипнолог и энергодиагност</small></b></div><p id="d-text"></p></div>
 
   <div class="rest">
+    <div class="blk rv">
+      <div class="tag">твои практики лежат здесь</div>
+      <div class="mine" id="mine"></div>
+      <p>Все четыре остаются у тебя навсегда. Закрепи бота и возвращайся к ним в любой день, кабинет открывается кнопкой меню</p>
+      <button class="buy" data-cab style="background:var(--gold);color:var(--bg)">Открыть кабинет</button>
+    </div>
+
     <div class="blk rv">
       <div class="tag">что дальше</div>
       <h2 id="b-title"></h2>
@@ -268,7 +306,7 @@ const PROD = {
 /* Бесплатные практики: вопрос после прослушивания, слова Даши (ЧЕРНОВИК, до согласования с Юрой) и мостик к платной */
 const FREE = {
   mozhno: {
-    name: '«МОЖНО»', prod: 'horoshaya_devochka', q: 'Что ты почувствовала, когда дослушала?',
+    name: '«МОЖНО»', mins: '9 минут', how: ['В наушниках, сидя или лёжа, спина ровно', 'Отвлечёшься, не страшно, она всё равно работает'], prod: 'horoshaya_devochka', q: 'Что ты почувствовала, когда дослушала?',
     a: ['Стало легче, я выдохнула', 'Поднялись слёзы или злость', 'Пока ничего особенного'],
     r: ['Так тело отвечает, когда ему наконец разрешили. Запомни это ощущение и возвращайся в практику каждый день, с каждым разом оно держится дольше',
         'Значит, практика дошла до места, где ты давно себе запрещала. Дай этому выйти, выпей воды и сегодня ничего от себя не требуй',
@@ -278,7 +316,7 @@ const FREE = {
     diff: ['Чем она отличается от «МОЖНО»?', '«МОЖНО» даёт разрешение на сегодня. «Хорошая девочка» работает с ролью, из-за которой ты себе запрещаешь. Слушать их можно в один день']
   },
   giper: {
-    name: '«Гиперконтроль»', prod: 'horoshaya_devochka', q: 'Что ты почувствовала после практики?',
+    name: '«Гиперконтроль»', mins: '4 минуты', how: ['Сядь удобно, закрой глаза и повторяй за мной про себя', 'Она короткая, можно два раза подряд'], prod: 'horoshaya_devochka', q: 'Что ты почувствовала после практики?',
     a: ['Отпустило, внутри стало тише', 'Отпустить было сложно', 'Пока ничего особенного'],
     r: ['Так бывает, когда ты на четыре минуты перестаёшь всё держать. Включай практику каждый раз, когда ловишь себя на том, что проверяешь и перепроверяешь',
         'Это честный ответ. Контроль годами был твоим способом чувствовать себя в безопасности, и за четыре минуты он не уходит. Практика короткая, включи её ещё раз',
@@ -288,7 +326,7 @@ const FREE = {
     diff: ['Чем она отличается от «Гиперконтроля»?', '«Гиперконтроль» снимает напряжение за четыре минуты. «Хорошая девочка» работает с ролью, из-за которой ты всё тянешь на себе. Слушать их можно в один день']
   },
   perednom: {
-    name: '«Перед сном»', prod: 'legkost', q: 'Как прошла ночь после практики?',
+    name: '«Перед сном»', mins: '11 минут', how: ['Включи, когда уже ляжешь и погасишь свет', 'Можно заснуть прямо под неё'], prod: 'legkost', q: 'Как прошла ночь после практики?',
     a: ['Уснула быстрее обычного', 'Уснула, но проснулась уставшей', 'Мысли всё равно крутились'],
     r: ['Значит, твоё тело ещё помнит, как отпускать. Включай практику каждый вечер, она остаётся у тебя навсегда',
         'Так бывает, когда ты спишь, а напряжение остаётся в теле до утра. Спала ты достаточно, просто тело за ночь так и не расслабилось',
@@ -298,7 +336,7 @@ const FREE = {
     diff: ['Чем она отличается от «Перед сном»?', '«Перед сном» помогает уснуть. «Лёгкость» это гипноз, который учит тело расслабляться, и включать её можно в любой вечер, когда внутри всё сжато']
   },
   tasamaya: {
-    name: '«Я та самая»', prod: 'energiya', q: 'Что ты почувствовала после практики?',
+    name: '«Я та самая»', mins: '10 минут', how: ['Включай утром, пока собираешься', 'Можно слушать фоном'], prod: 'energiya', q: 'Что ты почувствовала после практики?',
     a: ['Появился настрой, захотелось собраться', 'Слова хорошие, но я в них не верю', 'Пока ничего особенного'],
     r: ['Запомни это состояние. Включай практику каждое утро, пока собираешься, с каждым разом оно держится дольше',
         'Это честный ответ, и так отвечают многие. Слова ложатся туда, где есть энергия, а когда она на нуле, они остаются словами',
@@ -325,8 +363,26 @@ function hit(e) { if (!init) return; try { fetch(API + '/api/pr?k=' + K + '&ev='
 
 /* статичное содержимое */
 $('hero').style.backgroundImage = "url('img/" + F.prod + ".jpg')";
-$('h-tag').textContent = 'ты послушала ' + F.name;
-$('h-q').textContent = F.q;
+function heroQ() { $('h-tag').textContent = 'ты послушала ' + F.name; $('h-q').textContent = F.q; }
+heroQ();
+F.how.forEach(t => $('l-how').append(el('div', '', t)));
+$('lp-t').textContent = F.name; $('lp-s').textContent = F.mins + ' · нажми, чтобы включить';
+function mine() {
+  const heard = new Set((D && D.heard) || []); if (feel) heard.add(K);
+  $('mine').textContent = '';
+  Object.keys(FREE).forEach(k => { const r = el('div', heard.has(k) ? 'ok' : ''); r.append(el('i'), el('span', '', FREE[k].name), el('small', '', FREE[k].mins)); $('mine').append(r); });
+}
+function listenOn() { document.body.classList.add('lmode'); $('h-tag').textContent = 'бесплатная гипноз-практика'; $('h-q').textContent = F.name.replace(/[«»]/g, '') + ', ' + F.mins; }
+function listenOff(ev) { if (!document.body.classList.contains('lmode')) return; if (ev) hit(ev); try { lpa.pause(); } catch (e) {} $('lp').classList.remove('on'); document.body.classList.remove('lmode'); heroQ(); scrollTo({top: 0, behavior: 'smooth'}); }
+const lpa = new Audio(); lpa.preload = 'none'; let lhalf = 0;
+lpa.addEventListener('timeupdate', () => { if (!lpa.duration) return; const p = lpa.currentTime / lpa.duration; $('lp').querySelector('.bar i').style.width = (p * 100) + '%'; const left = Math.max(0, Math.ceil((lpa.duration - lpa.currentTime) / 60)); $('lp-s').textContent = 'осталось ' + left + ' мин'; if (p > .5 && !lhalf) { lhalf = 1; hit('lhalf'); $('l-done').classList.add('hot'); } });
+lpa.addEventListener('ended', () => listenOff('lend'));
+$('lp').addEventListener('click', () => {
+  if (!D || !D.free) { if (!init && !DEMO) alert('Практика открывается внутри бота'); return; }
+  if (!lpa.src) { lpa.src = D.free; hit('lplay'); }
+  if (lpa.paused) { lpa.play(); $('lp').classList.add('on'); } else { lpa.pause(); $('lp').classList.remove('on'); }
+});
+$('l-done').addEventListener('click', () => listenOff('ldone'));
 F.a.forEach((t, i) => { const b = el('button'); b.append(el('i'), el('span', '', t)); b.addEventListener('click', () => pick(i + 1, true)); $('feel').append(b); });
 $('b-title').textContent = F.bt; $('b-text').textContent = F.bx;
 P.checks.forEach(t => { const l = el('label'); const c = el('input'); c.type = 'checkbox'; l.append(c, el('i'), el('span', '', t)); c.addEventListener('change', () => { l.classList.toggle('on', c.checked); count(); }); $('chk').append(l); });
@@ -352,6 +408,7 @@ function pick(n, byUser) {
   [...$('feel').children].forEach((b, i) => b.classList.toggle('on', i === n - 1));
   $('feel').classList.add('done');
   $('d-text').textContent = n === 4 ? OWN_R : F.r[n - 1];
+  mine();
   const first = !document.body.classList.contains('open');
   document.body.classList.add('open');
   if (byUser) { hit('f' + n); try { localStorage.setItem('pr_' + K, n); } catch (e) {} try { tg && tg.HapticFeedback && tg.HapticFeedback.selectionChanged(); } catch (e) {} }
@@ -375,7 +432,7 @@ function paint() {
 }
 async function load() {
   let saved = 0; try { saved = +localStorage.getItem('pr_' + K) || 0; } catch (e) {}
-  if (DEMO) { D = {price: {horoshaya_devochka: 333, legkost: 333, energiya: 222}[F.prod], full: 0, pay: '#', app: '/app/', audio: '', feel: +qs.get('f') || 0, paket: qs.has('pk') ? {price: 1555, full: 1665, pay: '#'} : null}; D.full = D.price; }
+  if (DEMO) { D = {price: {horoshaya_devochka: 333, legkost: 333, energiya: 222}[F.prod], full: 0, pay: '#', app: '/app/', audio: '', free: '', heard: [], listened: qs.has('q'), feel: +qs.get('f') || 0, paket: qs.has('pk') ? {price: 1555, full: 1665, pay: '#'} : null}; D.full = D.price; }
   else if (!init) { document.body.classList.add('no-tg'); $('pr-n').textContent = '…'; $('sbtn').textContent = 'Открыть в боте'; }
   else {
     try { const r = await fetch(API + '/api/pr?k=' + K, {headers: {'X-Init-Data': init}}); if (!r.ok) throw 0; D = await r.json(); }
@@ -384,6 +441,7 @@ async function load() {
   paint();
   const f = (D && D.feel) || saved;
   if (f >= 1 && f <= 4) pick(f, false);
+  else if (!(D && D.listened) && !qs.has('q')) listenOn();
 }
 document.querySelectorAll('[data-pay]').forEach(b => b.addEventListener('click', () => {
   if (!D) { if (!init) location.href = 'https://t.me/shkapulyaa_bot?start=p_' + K; return; }
