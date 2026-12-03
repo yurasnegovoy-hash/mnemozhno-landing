@@ -304,7 +304,7 @@ function offerBlock(list) {
 
 function audioItem(a, own, mark) {
   if (!own) return `<div class="item"><div class="lock">${LOCK}</div><div class="meta"><div class="t">${esc(a.title)}</div><div class="small">аудиопрактика</div></div><button class="buy" data-link="${esc(a.buy)}">${rub(a.price)}</button></div>`;
-  return `<div class="item" data-audio="${esc(a.url)}"><button class="play" aria-label="слушать">${PLAY}</button>
+  return `<div class="item" data-audio="${esc(a.url)}"${a.key ? ` data-k="${esc(a.key)}"` : ''}><button class="play" aria-label="слушать">${PLAY}</button>
     <div class="meta"><div class="t">${esc(a.title)}${mark ? `<span class="mark ${mark === 'подарок' ? 'soft' : ''}">${esc(mark)}</span>` : ''}</div><div class="small">${esc(a.sub || 'твоя навсегда')}</div><div class="bar"><i></i></div></div></div>`;
 }
 
@@ -392,6 +392,12 @@ function render(d) {
 }
 
 let player = null, playingEl = null;
+const lisSent = {};
+function lis(k, e) {
+  if (lisSent[k + e]) return;
+  lisSent[k + e] = 1;
+  api('/api/lis', {method: 'POST', body: JSON.stringify({k, e}), keepalive: true}).catch(() => {});
+}
 function stopAudio() {
   if (player) { player.pause(); }
   if (playingEl) { playingEl.classList.remove('playing'); playingEl.querySelector('.play').innerHTML = PLAY; }
@@ -449,8 +455,13 @@ app.addEventListener('click', async (e) => {
     stopAudio();
     if (!player || player.src !== item.dataset.audio) {
       player = new Audio(item.dataset.audio);
-      player.ontimeupdate = () => { if (playingEl && player.duration) playingEl.querySelector('.bar i').style.width = (100 * player.currentTime / player.duration) + '%'; };
-      player.onended = stopAudio;
+      const k = item.dataset.k;   // 03.12: купленная практика сообщает боту «включила» и «дослушала», бот спросит «как тебе?»
+      player.ontimeupdate = () => {
+        if (playingEl && player.duration) playingEl.querySelector('.bar i').style.width = (100 * player.currentTime / player.duration) + '%';
+        if (k && player.duration && player.currentTime / player.duration > 0.9) lis(k, 'end');
+      };
+      player.onended = () => { if (k) lis(k, 'end'); stopAudio(); };
+      if (k) lis(k, 'play');
     }
     playingEl = item;
     item.classList.add('playing');
