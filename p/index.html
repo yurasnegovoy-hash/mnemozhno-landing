@@ -111,6 +111,10 @@
   .prod .body { padding:6px 20px 18px; }
   .it { padding:14px 0; border-top:1px solid rgba(58,26,34,.12); }
   .it:first-child { border-top:0; }
+  .qb { padding:0 20px 20px; }
+  .qb .buy { margin-top:0; }
+  .qn { margin-top:8px; font-size:13px; text-align:center; opacity:.7; }
+  body.is-owned .qb { display:none; }
   .it small { display:block; font-weight:800; font-size:10.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--wine); margin-bottom:4px; }
   .it span { display:block; font-size:15.5px; line-height:1.42; }
 
@@ -206,6 +210,7 @@
     <div class="prod rv">
       <div class="top"><div class="tag">с этим работает практика</div><h2 id="p-name"></h2><div class="meta" id="p-meta"></div></div>
       <div class="body" id="p-items"></div>
+      <div class="qb"><button class="buy" data-pay="p" id="qbuy">Забрать практику</button><div class="qn">оплата картой или по СБП, запись сразу в кабинете</div></div>
     </div>
 
     <div class="blk rv">
@@ -491,6 +496,7 @@ function paint() {
   $('pr-n').textContent = rub(D.price);
   if (D.price < D.full) { $('pr-full').style.display = 'block'; $('pr-full').textContent = rub(D.full); }
   $('sbtn').textContent = 'Забрать ' + P.gen + ' за ' + rub(D.price);
+  $('qbuy').textContent = 'Забрать за ' + rub(D.price);
   if (D.paket) { $('pk').style.display = 'block'; $('pk-text').textContent = '«Женская энергия», «Отвязка», «Хорошая девочка» и «Лёгкость» за ' + rub(D.paket.price) + ' вместо ' + rub(D.paket.full) + '. Все четыре остаются у тебя навсегда'; $('pk-btn').textContent = 'Забрать все четыре за ' + rub(D.paket.price); }
 }
 async function load() {
