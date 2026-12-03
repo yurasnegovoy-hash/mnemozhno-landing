@@ -111,7 +111,9 @@
   <div class="days" id="days"></div>
 
   <div class="blk rv" id="frag">
-    <div class="tag">послушай, как это звучит</div>
+    <div class="tag">загляни внутрь</div>
+    <video id="vfrag" controls playsinline preload="none" poster="media/urok1.jpg" src="media/urok1.mp4" style="display:block;width:100%;border-radius:14px;background:#000"></video>
+    <p style="font-size:13.5px;margin-top:8px">Урок первого вечера, фрагмент на 50 секунд</p>
     <div class="pl" data-src="media/praktika6.mp3" data-ev="iplay"><div class="bt"></div><div class="tx"><b>Практика «Мне можно быть женщиной»</b><span>фрагмент, минута из вечера 6</span><div class="bar"><i></i></div></div></div>
   </div>
 
@@ -205,6 +207,7 @@ document.querySelectorAll('.pl').forEach(p => {
     if (a.paused) { a.play(); p.classList.add('on'); cur = p; } else { a.pause(); p.classList.remove('on'); }
   });
 });
+let vHit = 0; $('vfrag').addEventListener('play', () => { if (cur) { cur._a.pause(); cur.classList.remove('on'); } if (!vHit) { vHit = 1; hit('iplayv'); } });
 hit('iopen');
 </script>
 </body>
