@@ -23,7 +23,7 @@ ym(113916832, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLa
 
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Prata&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root {
     --bg: #24080F;
@@ -47,10 +47,10 @@ ym(113916832, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLa
   header { padding: 22px 0 4px; text-align: center; }
   .ava { width: 56px; height: 56px; border-radius: 50%; margin: 0 auto 8px; background: var(--gold) url(/p/img/dasha.jpg) center/cover; box-shadow: 0 0 0 2px var(--gold); }
   .kicker { font-size: 11px; letter-spacing: .24em; text-transform: uppercase; color: var(--gold); }
-  h1 { font-family: 'Prata', serif; font-weight: 400; font-size: 30px; margin: 8px 0 4px; }
+  h1 { font-family: 'Manrope', sans-serif; font-weight: 800; letter-spacing: -.01em; font-size: 30px; margin: 8px 0 4px; }
   .hello { color: var(--muted); }
   section { margin-top: 26px; }
-  h2 { font-family: 'Prata', serif; font-weight: 400; font-size: 21px; margin: 0 0 12px; }
+  h2 { font-family: 'Manrope', sans-serif; font-weight: 800; letter-spacing: -.01em; font-size: 21px; margin: 0 0 12px; }
   .card {
     background: linear-gradient(180deg, rgba(61, 11, 24, .92), rgba(43, 13, 20, .92));
     border: 1px solid var(--line); border-radius: 18px; padding: 18px;
@@ -67,14 +67,14 @@ ym(113916832, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLa
   .day-head { display: flex; align-items: center; gap: 12px; padding: 14px; cursor: pointer; }
   .num {
     flex: 0 0 34px; height: 34px; border-radius: 50%; display: grid; place-items: center;
-    font-family: 'Prata', serif; border: 1px solid var(--gold2); color: var(--gold);
+    font-family: 'Manrope', sans-serif; font-weight: 800; border: 1px solid var(--gold2); color: var(--gold);
   }
   .day.done .num { background: var(--gold); color: var(--bg); border-color: var(--gold); }
   .day.locked .day-head { cursor: default; opacity: .62; }
   .cover { position: relative; aspect-ratio: 16 / 9; overflow: hidden; cursor: pointer; background: var(--card); }
   .cover { background: radial-gradient(90% 120% at 30% 40%, #6e1628 0%, #3D0B18 45%, #24080F 100%); }
   .cover .ph { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; padding: 0 22px; }
-  .cover .ph b { font-family: 'Prata', serif; font-weight: 400; font-size: 64px; line-height: 1; color: rgba(232, 201, 138, .9); }
+  .cover .ph b { font-family: 'Manrope', sans-serif; font-weight: 800; letter-spacing: -.01em; font-size: 64px; line-height: 1; color: rgba(232, 201, 138, .9); }
   .cover .ph span { margin-top: 10px; font-size: 11px; letter-spacing: .22em; text-transform: uppercase; color: var(--gold); opacity: .8; }
   .cover img { position: relative; width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .6s ease; }
   .day.locked .cover .ph { filter: blur(3px); opacity: .5; }
@@ -143,9 +143,9 @@ ym(113916832, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLa
   .lock { flex: 0 0 42px; height: 42px; border-radius: 50%; border: 1px solid var(--line); display: grid; place-items: center; color: var(--muted); }
   .tariffs { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
   .tariff { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 14px; border: 1px solid var(--line); border-radius: 14px; }
-  .tariff b { font-family: 'Prata', serif; font-weight: 400; font-size: 18px; }
+  .tariff b { font-family: 'Manrope', sans-serif; font-weight: 800; letter-spacing: -.01em; font-size: 18px; }
   .center { text-align: center; }
-  .script { font-family: 'Prata', serif; color: var(--gold); font-size: 18px; }
+  .script { font-family: 'Manrope', sans-serif; font-weight: 800; color: var(--gold); font-size: 18px; }
   .state { padding: 60px 10px; text-align: center; color: var(--muted); }
   footer { margin-top: 30px; }
   .howto ol { margin: 10px 0 10px; padding-left: 20px; display: grid; gap: 6px; }
@@ -154,20 +154,20 @@ ym(113916832, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLa
   .fp { display: flex; gap: 14px; align-items: stretch; border: 1px solid var(--line); border-radius: 18px; padding: 12px; background: linear-gradient(180deg, rgba(61, 11, 24, .92), rgba(43, 13, 20, .92)); cursor: pointer; }
   .fp img { flex: none; width: 104px; height: 104px; object-fit: cover; border-radius: 14px; background: var(--card); }
   .fp .meta { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
-  .fp .t { font-family: 'Prata', serif; font-size: 18px; line-height: 1.2; }
+  .fp .t { font-family: 'Manrope', sans-serif; font-weight: 800; font-size: 18px; line-height: 1.2; }
   .fp .small { line-height: 1.35; }
   .fp .mark { margin-left: 8px; white-space: nowrap; }
   .fp .btn.sm { margin-top: auto; align-self: flex-start; width: auto; padding: 8px 18px; font-size: 14px; }
   .free { margin-top: 18px; }
   .prog { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
-  .prog-t { font-family: 'Prata', serif; font-size: 20px; margin-top: 4px; }
+  .prog-t { font-family: 'Manrope', sans-serif; font-weight: 800; font-size: 20px; margin-top: 4px; }
   .dots { display: flex; gap: 6px; }
   .dots i { width: 10px; height: 10px; border-radius: 50%; border: 1px solid var(--gold2); }
   .dots i.on { background: var(--gold); border-color: var(--gold); }
   .hero-card { border-radius: 22px; overflow: hidden; cursor: pointer; background: linear-gradient(180deg, var(--c), #2B0D14 72%); box-shadow: 0 14px 40px rgba(0, 0, 0, .35); border: 1px solid var(--line); }
   .hero-card img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: 50% 62%; }
   .hc-in { padding: 4px 18px 18px; }
-  .hc-t { font-family: 'Prata', serif; font-size: 32px; line-height: 1.1; margin: 10px 0 4px; }
+  .hc-t { font-family: 'Manrope', sans-serif; font-weight: 800; font-size: 32px; line-height: 1.1; margin: 10px 0 4px; }
   .hc-s { color: var(--muted); font-size: 14px; }
   .hc-b { margin-top: 14px; padding: 15px; font-size: 16px; }
   .hc-b svg { width: 14px; height: 14px; }
@@ -189,10 +189,10 @@ ym(113916832, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLa
   .pd-t { font-weight: 600; }
   .pd-p { font-weight: 700; color: var(--gold); white-space: nowrap; }
   .kp { border-radius: 22px; padding: 20px; cursor: pointer; text-align: center; background: radial-gradient(120% 90% at 50% 0%, #7e1f35 0%, #3D0B18 60%, #24080F 100%); border: 1px solid var(--line); }
-  .kp-t { font-family: 'Prata', serif; font-size: 30px; margin: 4px 0 6px; }
+  .kp-t { font-family: 'Manrope', sans-serif; font-weight: 800; font-size: 30px; margin: 4px 0 6px; }
   .kp-s { color: var(--muted); font-size: 14px; }
   .arch { display: flex; justify-content: center; gap: 6px; margin: 18px 0 14px; }
-  .arch span { width: 30px; height: 44px; border: 1px solid rgba(232, 201, 138, .55); border-radius: 15px 15px 4px 4px; display: grid; place-items: center; font-family: 'Prata', serif; color: var(--gold); font-size: 15px; }
+  .arch span { width: 30px; height: 44px; border: 1px solid rgba(232, 201, 138, .55); border-radius: 15px 15px 4px 4px; display: grid; place-items: center; font-family: 'Manrope', sans-serif; font-weight: 800; color: var(--gold); font-size: 15px; }
   .kp-f { font-size: 13px; color: var(--muted); margin-bottom: 14px; }
 </style>
 </head>
