@@ -263,6 +263,10 @@ function audioItem(a, own, mark) {
 }
 
 function render(d) {
+  if (new URLSearchParams(location.search).get('view') === 'new') {   // 03.12: посмотреть кабинет глазами новой, без купленного
+    d = Object.assign({}, d, {kurs: null, club: null, heard: [], practices: (d.practices || []).map(p => Object.assign({}, p, {own: false})),
+      offer: [{key: 'kurs_sama', name: 'Сама', price: 990, link: 'https://t.me/shkapulyaa_bot?start=mozhno_sama'}, {key: 'kurs_vmeste', name: 'Вместе', price: 1990, link: 'https://t.me/shkapulyaa_bot?start=mozhno_vmeste'}, {key: 'kurs_dasha', name: 'С Дашей', price: 4990, link: 'https://t.me/shkapulyaa_bot?start=mozhno_s_dashey'}]});
+  }
   document.getElementById('hello').textContent = d.name ? `привет, ${d.name} 🤍` : 'привет 🤍';
   const FP = {mozhno: ['mozhno', 'МОЖНО', '9 минут', 'когда всем должна и ничего себе не разрешаешь'], samokontrol: ['giper', 'Гиперконтроль', '4 минуты', 'когда всё держишь на себе и не можешь отпустить'], perednom: ['perednom', 'Перед сном', '11 минут', 'когда легла, а в голове прокрутка дня'], tasamaya: ['tasamaya', 'Я та самая', '10 минут', 'когда утром нет сил и не хочется смотреть в зеркало']};
   const heard = new Set(d.heard || []);
