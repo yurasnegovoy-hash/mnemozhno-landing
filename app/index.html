@@ -147,6 +147,16 @@ ym(113916832, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLa
   .script { font-family: 'Prata', serif; color: var(--gold); font-size: 18px; }
   .state { padding: 60px 10px; text-align: center; color: var(--muted); }
   footer { margin-top: 30px; }
+  .howto ol { margin: 10px 0 10px; padding-left: 20px; display: grid; gap: 6px; }
+  .howto .small { margin: 0; }
+  .fps { display: grid; gap: 10px; margin-top: 12px; }
+  .fp { display: flex; gap: 14px; align-items: stretch; border: 1px solid var(--line); border-radius: 18px; padding: 12px; background: linear-gradient(180deg, rgba(61, 11, 24, .92), rgba(43, 13, 20, .92)); cursor: pointer; }
+  .fp img { flex: none; width: 104px; height: 104px; object-fit: cover; border-radius: 14px; background: var(--card); }
+  .fp .meta { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+  .fp .t { font-family: 'Prata', serif; font-size: 18px; line-height: 1.2; }
+  .fp .small { line-height: 1.35; }
+  .fp .mark { margin-left: 8px; white-space: nowrap; }
+  .fp .btn.sm { margin-top: auto; align-self: flex-start; width: auto; padding: 8px 18px; font-size: 14px; }
 </style>
 </head>
 <body>
@@ -254,8 +264,15 @@ function audioItem(a, own, mark) {
 
 function render(d) {
   document.getElementById('hello').textContent = d.name ? `привет, ${d.name} 🤍` : 'привет 🤍';
-  const WHEN = {mozhno: '9 минут · когда всем должна и ничего себе не разрешаешь', tasamaya: '10 минут · утром, пока собираешься', perednom: '11 минут · когда уже легла и погасила свет', samokontrol: '4 минуты · когда всё держишь на себе'};
-  const giftsHtml = d.gifts.length ? `<section><h2>Мои бесплатные практики</h2><div class="list">${d.gifts.map(g => audioItem(Object.assign({}, g, {sub: WHEN[g.key] || g.sub, title: g.key === 'samokontrol' ? 'Гиперконтроль' : g.title}), true, 'подарок')).join('')}</div></section>` : '';
+  const FP = {mozhno: ['mozhno', 'МОЖНО', '9 минут', 'когда всем должна и ничего себе не разрешаешь'], samokontrol: ['giper', 'Гиперконтроль', '4 минуты', 'когда всё держишь на себе и не можешь отпустить'], perednom: ['perednom', 'Перед сном', '11 минут', 'когда легла, а в голове прокрутка дня'], tasamaya: ['tasamaya', 'Я та самая', '10 минут', 'когда утром нет сил и не хочется смотреть в зеркало']};
+  const heard = new Set(d.heard || []);
+  const ORD = ['mozhno', 'samokontrol', 'perednom', 'tasamaya'];
+  const fps = d.gifts.filter(g => FP[g.key]).sort((a, b) => ORD.indexOf(a.key) - ORD.indexOf(b.key));
+  const giftsHtml = fps.length ? `<section><h2>4 бесплатные гипноз-практики</h2>
+    <div class="card howto"><div class="kicker">как пользоваться кабинетом</div>
+      <ol><li>Выбери практику под своё состояние и нажми «слушать»</li><li>Включи её в наушниках, она откроется здесь же</li><li>После практики расскажи, что почувствовала, я отвечу</li></ol>
+      <p class="small">Практики остаются у тебя навсегда. Кабинет открывается кнопкой «мой кабинет» в меню бота, закрепи бота, чтобы не потерять</p></div>
+    <div class="fps">${fps.map(g => { const [k, t, m, w] = FP[g.key]; return `<div class="fp" data-go="/p/?k=${k}"><img src="img/fp_${g.key}.jpg" alt="" loading="lazy"><div class="meta"><div class="t">${esc(t)}${heard.has(k) ? '<span class="mark">послушала ✓</span>' : ''}</div><div class="small">${esc(m)} · ${esc(w)}</div><button class="btn sm">${heard.has(k) ? 'слушать ещё раз' : 'слушать'}</button></div></div>`; }).join('')}</div></section>` : '';
   let html = d.kurs ? kursBlock(d.kurs) : giftsHtml;
   const own = d.practices.filter(p => p.own), rest = d.practices.filter(p => !p.own);
   if (d.kurs) {
@@ -280,6 +297,8 @@ function stopAudio() {
   if (playingEl) { playingEl.classList.remove('playing'); playingEl.querySelector('.play').innerHTML = PLAY; }
 }
 app.addEventListener('click', async (e) => {
+  const goEl = e.target.closest('[data-go]');
+  if (goEl) { location.href = goEl.dataset.go; return; }
   const link = e.target.closest('[data-link]');
   if (link) { openLink(link.dataset.link); return; }
   const site = e.target.closest('[data-site]');
