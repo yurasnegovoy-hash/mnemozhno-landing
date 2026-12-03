@@ -460,6 +460,11 @@ function pick(n, byUser) {
 async function pickReq(code, byUser) {
   if (code === 'kurs') { if (byUser) { hit('q_kurs'); location.href = '/i/?k=' + K; } return; }
   if (!PROD[code]) return;
+  if (code === 'otvyazka' && byUser && init) {
+    hit('q_otvyazka'); try { localStorage.setItem('prq_' + K, code); } catch (e) {}
+    try { await fetch(API + '/api/pr?k=' + K + '&ev=vs', {headers: {'X-Init-Data': init}}); } catch (e) {}
+    try { tg.close(); return; } catch (e) {}
+  }
   reqCode = code; P = PROD[code]; fill();
   [...$('reqs').children].forEach(b => b.classList.toggle('on', b.dataset.c === code));
   $('reqs').classList.add('done');
