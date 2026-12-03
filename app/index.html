@@ -44,7 +44,8 @@ ym(113916832, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLa
     min-height: 100vh; padding: 0 16px calc(32px + env(safe-area-inset-bottom));
   }
   .wrap { max-width: 520px; margin: 0 auto; }
-  header { padding: 28px 0 8px; text-align: center; }
+  header { padding: 22px 0 4px; text-align: center; }
+  .ava { width: 56px; height: 56px; border-radius: 50%; margin: 0 auto 8px; background: var(--gold) url(/p/img/dasha.jpg) center/cover; box-shadow: 0 0 0 2px var(--gold); }
   .kicker { font-size: 11px; letter-spacing: .24em; text-transform: uppercase; color: var(--gold); }
   h1 { font-family: 'Prata', serif; font-weight: 400; font-size: 30px; margin: 8px 0 4px; }
   .hello { color: var(--muted); }
@@ -157,11 +158,48 @@ ym(113916832, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLa
   .fp .small { line-height: 1.35; }
   .fp .mark { margin-left: 8px; white-space: nowrap; }
   .fp .btn.sm { margin-top: auto; align-self: flex-start; width: auto; padding: 8px 18px; font-size: 14px; }
+  .free { margin-top: 18px; }
+  .prog { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+  .prog-t { font-family: 'Prata', serif; font-size: 20px; margin-top: 4px; }
+  .dots { display: flex; gap: 6px; }
+  .dots i { width: 10px; height: 10px; border-radius: 50%; border: 1px solid var(--gold2); }
+  .dots i.on { background: var(--gold); border-color: var(--gold); }
+  .hero-card { border-radius: 22px; overflow: hidden; cursor: pointer; background: linear-gradient(180deg, var(--c), #2B0D14 72%); box-shadow: 0 14px 40px rgba(0, 0, 0, .35); border: 1px solid var(--line); }
+  .hero-card img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: 50% 62%; }
+  .hc-in { padding: 4px 18px 18px; }
+  .hc-t { font-family: 'Prata', serif; font-size: 32px; line-height: 1.1; margin: 10px 0 4px; }
+  .hc-s { color: var(--muted); font-size: 14px; }
+  .hc-b { margin-top: 14px; padding: 15px; font-size: 16px; }
+  .hc-b svg { width: 14px; height: 14px; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px; }
+  .tile { position: relative; border-radius: 16px; overflow: hidden; aspect-ratio: 3 / 4; background: var(--c); cursor: pointer; }
+  .tile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .tile:after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20, 5, 9, 0) 40%, rgba(20, 5, 9, .85)); }
+  .tl-in { position: absolute; left: 9px; right: 9px; bottom: 9px; z-index: 2; }
+  .tl-t { font-weight: 600; font-size: 13px; line-height: 1.2; }
+  .tl-s { font-size: 11px; color: var(--muted); }
+  .chk { position: absolute; top: 8px; right: 8px; z-index: 3; width: 22px; height: 22px; border-radius: 50%; background: var(--gold); color: var(--bg); font-size: 12px; font-weight: 700; display: grid; place-items: center; }
+  .howto { margin-top: 12px; border: 1px solid var(--line); border-radius: 16px; padding: 12px 14px; background: rgba(36, 8, 15, .55); }
+  .howto summary { cursor: pointer; color: var(--gold); font-size: 13px; letter-spacing: .08em; text-transform: uppercase; list-style: none; }
+  .howto summary::-webkit-details-marker { display: none; }
+  .paid { display: flex; flex-direction: column; gap: 8px; }
+  .pd { display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 16px; border: 1px solid var(--line); background: linear-gradient(90deg, color-mix(in srgb, var(--c) 55%, transparent), rgba(36, 8, 15, .6)); cursor: pointer; }
+  .pd-ic { flex: 0 0 40px; height: 40px; border-radius: 12px; background: rgba(0, 0, 0, .25); display: grid; place-items: center; color: var(--gold); }
+  .pd-m { flex: 1; min-width: 0; }
+  .pd-t { font-weight: 600; }
+  .pd-p { font-weight: 700; color: var(--gold); white-space: nowrap; }
+  .kp { border-radius: 22px; padding: 20px; cursor: pointer; text-align: center; background: radial-gradient(120% 90% at 50% 0%, #7e1f35 0%, #3D0B18 60%, #24080F 100%); border: 1px solid var(--line); }
+  .kp-t { font-family: 'Prata', serif; font-size: 30px; margin: 4px 0 6px; }
+  .kp-s { color: var(--muted); font-size: 14px; }
+  .arch { display: flex; justify-content: center; gap: 6px; margin: 18px 0 14px; }
+  .arch span { width: 30px; height: 44px; border: 1px solid rgba(232, 201, 138, .55); border-radius: 15px 15px 4px 4px; display: grid; place-items: center; font-family: 'Prata', serif; color: var(--gold); font-size: 15px; }
+  .kp-f { font-size: 13px; color: var(--muted); margin-bottom: 14px; }
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
+    <div class="ava"></div>
     <div class="kicker">та самая Шкапуля</div>
     <h1>Мой кабинет</h1>
     <div class="hello" id="hello"></div>
@@ -262,21 +300,73 @@ function audioItem(a, own, mark) {
     <div class="meta"><div class="t">${esc(a.title)}${mark ? `<span class="mark ${mark === 'подарок' ? 'soft' : ''}">${esc(mark)}</span>` : ''}</div><div class="small">${esc(a.sub || 'твоя навсегда')}</div><div class="bar"><i></i></div></div></div>`;
 }
 
+const FP = {
+  mozhno: ['mozhno', 'МОЖНО', '9 минут', 'когда всем должна и ничего себе не разрешаешь', '#8a2c42'],
+  samokontrol: ['giper', 'Гиперконтроль', '4 минуты', 'когда всё держишь на себе и не можешь отпустить', '#6e2f5c'],
+  perednom: ['perednom', 'Перед сном', '11 минут', 'когда легла, а в голове прокрутка дня', '#3d3266'],
+  tasamaya: ['tasamaya', 'Я та самая', '10 минут', 'когда утром нет сил и не хочется смотреть в зеркало', '#8a4128']
+};
+const ORD = ['mozhno', 'samokontrol', 'perednom', 'tasamaya'];
+const PAID = {
+  energiya: ['14 минут', 'когда сил нет и ничего не хочется', '#8a4128'],
+  legkost: ['10 минут', 'когда вечером тело не отпускает', '#3d3266'],
+  horoshaya_devochka: ['8 минут', 'когда тащишь всё на себе и не умеешь отказывать', '#8a2c42'],
+  otvyazka: ['22 минуты', 'когда не можешь отпустить его', '#6e2f5c']
+};
+function nowPick(heard) {
+  const h = (new Date().getUTCHours() + 3) % 24;
+  const byTime = h >= 5 && h < 11 ? 'tasamaya' : (h >= 21 || h < 5) ? 'perednom' : null;
+  if (byTime) return [byTime, h >= 5 && h < 11 ? 'утром лучше всего' : 'перед сном лучше всего'];
+  const left = ORD.find(k => !heard.has(FP[k][0]));
+  return [left || 'mozhno', left ? 'начни с неё' : 'включи снова'];
+}
+function howtoOpen() { try { if (localStorage.getItem('howto_seen')) return ''; localStorage.setItem('howto_seen', '1'); } catch (e) {} return ' open'; }
+function freeBlock(d) {
+  const fps = d.gifts.filter(g => FP[g.key]).sort((a, b) => ORD.indexOf(a.key) - ORD.indexOf(b.key));
+  if (!fps.length) return '';
+  const heard = new Set(d.heard || []);
+  const n = fps.filter(g => heard.has(FP[g.key][0])).length;
+  const [pk, why] = nowPick(heard);
+  const f = FP[pk];
+  const dots = ORD.map(k => `<i class="${heard.has(FP[k][0]) ? 'on' : ''}"></i>`).join('');
+  let html = `<section class="free"><div class="prog"><div><div class="kicker">бесплатные гипноз-практики</div>
+      <div class="prog-t">${n ? `послушала ${n} из 4` : '4 практики ждут тебя'}</div></div><div class="dots">${dots}</div></div>
+    <div class="hero-card" data-go="/p/?k=${f[0]}" style="--c:${f[4]}"><img src="img/fp_${pk}.jpg" alt="">
+      <div class="hc-in"><span class="pill">${esc(why)}</span><div class="hc-t">${esc(f[1])}</div><div class="hc-s">${esc(f[2])} · ${esc(f[3])}</div>
+      <button class="btn hc-b">${PLAY} ${heard.has(f[0]) ? 'слушать ещё раз' : 'слушать'}</button></div></div>
+    <div class="grid">`;
+  for (const g of fps) {
+    if (g.key === pk) continue;
+    const [k, t, m, w, c] = FP[g.key];
+    const ok = heard.has(k);
+    html += `<div class="tile${ok ? ' ok' : ''}" data-go="/p/?k=${k}" style="--c:${c}"><img src="img/fp_${g.key}.jpg" alt="">${ok ? '<span class="chk">✓</span>' : ''}<div class="tl-in"><div class="tl-t">${esc(t)}</div><div class="tl-s">${esc(m)}</div></div></div>`;
+  }
+  html += `</div><details class="howto"${howtoOpen()}><summary>как пользоваться кабинетом</summary>
+      <ol><li>Выбери практику под своё состояние и нажми на неё</li><li>Включи в наушниках, она откроется здесь же</li><li>После практики расскажи, что почувствовала, я отвечу</li></ol>
+      <p class="small">Практики остаются у тебя навсегда. Кабинет открывается кнопкой «мой кабинет» в меню бота, закрепи бота, чтобы не потерять</p></details></section>`;
+  return html;
+}
+function paidBlock(rest, hasOwn) {
+  return `<section><h2>${hasOwn ? 'Другие практики Даши' : 'Когда захочется глубже'}</h2>
+    <p class="small" style="margin:-6px 0 12px">платные практики, покупаются один раз и остаются навсегда</p><div class="paid">
+    ${rest.map(p => { const x = PAID[p.key] || ['', '', '#5a2030']; return `<div class="pd" data-link="${esc(p.buy)}" style="--c:${x[2]}">
+      <div class="pd-ic">${LOCK}</div><div class="pd-m"><div class="pd-t">${esc(p.title)}</div><div class="small">${esc(x[0])} · ${esc(x[1])}</div></div>
+      <span class="pd-p">${rub(p.price)}</span></div>`; }).join('')}</div></section>`;
+}
+function kursPromo() {
+  const arches = Array.from({length: 7}, (_, i) => `<span>${i + 1}</span>`).join('');
+  return `<section><div class="kp" data-go="/i/?k=mozhno"><div class="kicker">интенсив</div><div class="kp-t">«Мне можно»</div>
+    <div class="kp-s">7 вечеров, чтобы перестать заслуживать любовь, отдых и внимание</div><div class="arch">${arches}</div>
+    <div class="kp-f">4 видеоурока · 3 практики · рабочая тетрадь</div><button class="btn">смотреть программу · от 990 ₽</button></div></section>`;
+}
+
 function render(d) {
   if (new URLSearchParams(location.search).get('view') === 'new') {   // 03.12: посмотреть кабинет глазами новой, без купленного
     d = Object.assign({}, d, {kurs: null, club: null, heard: [], practices: (d.practices || []).map(p => Object.assign({}, p, {own: false})),
       offer: [{key: 'kurs_sama', name: 'Сама', price: 990, link: 'https://t.me/shkapulyaa_bot?start=mozhno_sama'}, {key: 'kurs_vmeste', name: 'Вместе', price: 1990, link: 'https://t.me/shkapulyaa_bot?start=mozhno_vmeste'}, {key: 'kurs_dasha', name: 'С Дашей', price: 4990, link: 'https://t.me/shkapulyaa_bot?start=mozhno_s_dashey'}]});
   }
   document.getElementById('hello').textContent = d.name ? `привет, ${d.name} 🤍` : 'привет 🤍';
-  const FP = {mozhno: ['mozhno', 'МОЖНО', '9 минут', 'когда всем должна и ничего себе не разрешаешь'], samokontrol: ['giper', 'Гиперконтроль', '4 минуты', 'когда всё держишь на себе и не можешь отпустить'], perednom: ['perednom', 'Перед сном', '11 минут', 'когда легла, а в голове прокрутка дня'], tasamaya: ['tasamaya', 'Я та самая', '10 минут', 'когда утром нет сил и не хочется смотреть в зеркало']};
-  const heard = new Set(d.heard || []);
-  const ORD = ['mozhno', 'samokontrol', 'perednom', 'tasamaya'];
-  const fps = d.gifts.filter(g => FP[g.key]).sort((a, b) => ORD.indexOf(a.key) - ORD.indexOf(b.key));
-  const giftsHtml = fps.length ? `<section><h2>4 бесплатные гипноз-практики</h2>
-    <div class="card howto"><div class="kicker">как пользоваться кабинетом</div>
-      <ol><li>Выбери практику под своё состояние и нажми «слушать»</li><li>Включи её в наушниках, она откроется здесь же</li><li>После практики расскажи, что почувствовала, я отвечу</li></ol>
-      <p class="small">Практики остаются у тебя навсегда. Кабинет открывается кнопкой «мой кабинет» в меню бота, закрепи бота, чтобы не потерять</p></div>
-    <div class="fps">${fps.map(g => { const [k, t, m, w] = FP[g.key]; return `<div class="fp" data-go="/p/?k=${k}"><img src="img/fp_${g.key}.jpg" alt="" loading="lazy"><div class="meta"><div class="t">${esc(t)}${heard.has(k) ? '<span class="mark">послушала ✓</span>' : ''}</div><div class="small">${esc(m)} · ${esc(w)}</div><button class="btn sm">${heard.has(k) ? 'слушать ещё раз' : 'слушать'}</button></div></div>`; }).join('')}</div></section>` : '';
+  const giftsHtml = freeBlock(d);
   let html = d.kurs ? kursBlock(d.kurs) : giftsHtml;
   const own = d.practices.filter(p => p.own), rest = d.practices.filter(p => !p.own);
   if (d.kurs) {
@@ -286,10 +376,8 @@ function render(d) {
       : `<div class="item"><div class="lock">${LOCK}</div><div class="meta"><div class="t">${esc(x.name)}</div><div class="small">откроется в вечер ${x.n}</div></div></div>`).join('')}</div></section>`;
   }
   if (own.length) html += `<section><h2>Мои практики</h2><div class="list">${own.map(p => audioItem(p, true, 'куплено ✓')).join('')}</div></section>`;
-  if (rest.length) html += `<section><h2>${own.length ? 'Другие практики Даши' : 'Практики Даши'}</h2>
-    <p class="small" style="margin:-6px 0 12px">покупаются один раз и остаются у тебя навсегда</p>
-    <div class="list">${rest.map(p => audioItem(p, false)).join('')}</div></section>`;
-  if (d.kurs) html += giftsHtml; else html += offerBlock(d.offer || []);
+  if (rest.length) html += paidBlock(rest, own.length);
+  if (d.kurs) html += giftsHtml; else html += kursPromo();
   if (d.club) html += `<section><div class="card center"><div class="script">FEMININE CLUB</div><p class="small">ты внутри клуба</p><button class="btn" data-link="${esc(d.club.link)}">открыть клуб</button></div></section>`;
   html += `<footer><button class="btn ghost" data-link="${esc(d.dasha)}">написать Даше</button></footer>`;
   app.innerHTML = html;
