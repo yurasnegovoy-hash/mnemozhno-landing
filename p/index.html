@@ -74,7 +74,12 @@
   .mine div.ok i:after { content:""; position:absolute; left:6px; top:2px; width:5px; height:10px; border:solid var(--bg); border-width:0 2.5px 2.5px 0; transform:rotate(45deg); }
   .mine div small { margin-left:auto; font-weight:500; font-size:13px; color:var(--muted); }
   .rest { display:none; }
-  body.open .rest { display:block; }
+  body.open2 .rest { display:block; }
+  .req { display:none; margin:22px 14px 0; }
+  body.open .req { display:block; animation:up .5s ease .15s both; }
+  .req h2 { margin:0 6px 2px; }
+  .req .tag { margin:0 6px 8px; }
+  .req .feel { margin:12px 0 0; }
   .rv { opacity:0; transform:translateY(18px); transition:opacity .6s ease, transform .6s ease; }
   .rv.in { opacity:1; transform:none; }
   @keyframes up { from { opacity:0; transform:translateY(14px); } to { opacity:1; transform:none; } }
@@ -152,7 +157,7 @@
   .cab { display:block; width:calc(100% - 28px); margin:16px 14px 0; border:0; background:transparent; color:var(--muted); font:inherit; font-weight:600; font-size:15px; text-decoration:underline; text-underline-offset:4px; padding:10px; cursor:pointer; }
 
   .stick { position:fixed; left:0; right:0; bottom:0; padding:12px 14px calc(14px + env(safe-area-inset-bottom)); background:linear-gradient(180deg, rgba(42,18,22,0), var(--bg) 36%); z-index:5; transform:translateY(110%); transition:transform .35s ease; }
-  body.open .stick.show { transform:none; }
+  body.open2 .stick.show { transform:none; }
   .stick .in { max-width:520px; margin:0 auto; }
   .stick button { display:block; width:100%; border:0; background:var(--gold); color:var(--bg); border-radius:14px; padding:16px; font:inherit; font-weight:800; font-size:16.5px; cursor:pointer; }
   .owned { display:none; }
@@ -178,7 +183,9 @@
 
   <div class="dasha"><div class="who"><span>Д</span><b>Даша<small>гипнолог и энергодиагност</small></b></div><p id="d-text"></p></div>
 
-  <div class="rest">
+  <div class="req"><div class="tag">чтобы посоветовать точнее</div><h2>Что сейчас забирает у тебя больше всего сил?</h2><div class="feel" id="reqs"></div></div>
+
+  <div class="rest" id="rest">
     <div class="blk rv">
       <div class="tag">твои практики лежат здесь</div>
       <div class="mine" id="mine"></div>
@@ -241,6 +248,7 @@ const API = 'https://200-165-230-69.sslip.io';
 /* Платные практики: тексты из согласованных карточек и офферов бота */
 const PROD = {
   horoshaya_devochka: {
+    bt: 'Откуда берётся «я должна»', bx: 'Бесплатная практика даёт выдох на вечер. А завтра тебя снова попросят о неудобном, и ты скажешь «да мне не сложно». Отметь, что из этого про тебя',
     name: '«Хорошая девочка»', gen: '«Хорошую девочку»', meta: ['8 минут', 'каждый день', 'навсегда твоя'], total: 8,
     checks: ['Не отказываю, даже когда нет сил', 'Не прошу о помощи', 'Проверяю утюг из такси, ведь без меня всё развалится', 'Забочусь обо всех, а себя в этом списке нет'],
     cnt: 'это роль удобной',
@@ -262,6 +270,7 @@ const PROD = {
     how: '8 минут в день, в наушниках'
   },
   legkost: {
+    bt: 'Почему тело не отпускает', bx: 'Бесплатная практика помогает сегодня. А тело, которое весь день готово к обороне, завтра соберётся снова. Отметь, что из этого про тебя',
     name: '«Лёгкость»', gen: '«Лёгкость»', meta: ['10 минут', 'перед сном', 'навсегда твоя'], total: 10,
     checks: ['Лежу с телефоном, а челюсть сжата', 'Включила сериал, а думаю о работе', 'Засыпаю после полуночи, прокручивая день', 'Отдых как будто надо заслужить'],
     cnt: 'твоё тело разучилось отдыхать',
@@ -283,6 +292,7 @@ const PROD = {
     how: '10 минут лёжа, лучше перед сном'
   },
   energiya: {
+    bt: 'Почему сил нет даже после отдыха', bx: 'Настрой заканчивается к обеду, когда энергия на нуле. Отметь, что из этого про тебя',
     name: '«Женская энергия»', gen: '«Женскую энергию»', meta: ['14 минут', 'каждый день', 'навсегда твоя'], total: 14,
     checks: ['Устаю, даже если ничего не делала', 'Одеваюсь по принципу «что удобнее»', 'Слышу комплимент, а внутри ничего не отзывается', 'Хочу, чтобы заметили, а быть заметной сил нет'],
     cnt: 'у тебя погасла энергия',
@@ -304,6 +314,31 @@ const PROD = {
     how: '14 минут в день, в наушниках'
   }
 };
+
+PROD.otvyazka = {
+  bt: 'Почему он не уходит из головы', bx: 'Вы расстались, а связь осталась, и твои силы каждый день уходят к нему. Отметь, что из этого про тебя',
+  name: '«Отвязка»', gen: '«Отвязку»', meta: ['22 минуты', 'один вечер', 'навсегда твоя'], total: 22,
+  checks: ['Захожу посмотреть, был ли он в сети', 'Ночью спорю с ним в голове', 'Каждого нового сравниваю с ним', 'Сил нет, и выходные их не возвращают'],
+  cnt: 'канал к нему остался открытым',
+  lead: 'Отношения закончились, а канал к нему остался открытым', big: 'Твоя энергия каждый день уходит к нему',
+  items: [
+    ['что это', '22 минуты гипноза моим голосом. Делается один раз, спокойным вечером, наедине с собой'],
+    ['что ты поймёшь', 'Что держит тебя рядом с ним до сих пор и что именно ты ему так и не сказала'],
+    ['как проходит', 'Ты находишь ниточку, которая тянется к нему, и забираешь свою энергию обратно. Потом у тебя есть минута, чтобы высказать ему всё, вслух или про себя, и в конце ты отпускаешь его с благодарностью'],
+    ['почему это работает', 'Время канал не закрывает, поэтому через год может болеть так же, как через месяц. Его закрывают один раз и со своей стороны']],
+  notice: 'Что я вижу у своих клиенток после: они снова нравятся себе в зеркале, им хочется красиво одеться и выйти из дома',
+  stTag: 'история Кати',
+  story: ['Катя рассталась месяц назад, а живёт до сих пор там: каждый вечер заходит на его страницу, видит «был в сети 5 минут назад» и до двух ночи думает, с кем он', 'С ней почти не знакомятся, а когда за ней пытаются ухаживать, она отказывается, потому что место внутри занято', 'Катя старается жить дальше, только стараться ей нечем: все её силы каждый вечер уходят к нему'],
+  rev: [],
+  faq: [
+    ['А если я всё ещё его люблю?', 'Практика для тех, кто решил закончить эту историю. Любовь при этом может остаться, как благодарность и без боли'],
+    ['Он после этого вернётся?', 'Я не обещаю, что он вернётся или напишет. Бывает, что после практики мужчина объявляется, и в конце записи я объясняю, как себя вести. Отвязку делают для себя, чтобы силы перестали уходить к нему'],
+    ['Мы общаемся из-за детей, мне можно?', 'Да. Отвязка закрывает любовную связь, а родителями вы остаётесь'],
+    ['Сколько раз её делать?', 'Один раз. Если чувствуешь, что не отпускает, сделай ещё раз, ориентируйся на свой внутренний отклик'],
+    ['Что такое отвязка и как она проходит?', 'Это гипноз на 22 минуты. Ты находишь ниточку, которая до сих пор тянется к нему, забираешь свою энергию обратно, говоришь ему всё, что не сказала, и отпускаешь с благодарностью. Делается один раз, спокойным вечером, в наушниках']],
+  how: 'один вечер, 22 минуты, в наушниках'
+};
+const REQS = [['otvyazka', 'Мужчина, которого не могу отпустить'], ['horoshaya_devochka', 'Всё тащу на себе и не умею отказывать'], ['legkost', 'Не могу расслабиться и нормально уснуть'], ['energiya', 'Нет сил и ничего не хочется'], ['kurs', 'Всё время должна заслужить: отдых, любовь, деньги']];
 
 /* Бесплатные практики: вопрос после прослушивания, слова Даши (ЧЕРНОВИК, до согласования с Юрой) и мостик к платной */
 const FREE = {
@@ -353,7 +388,7 @@ const tg = window.Telegram && Telegram.WebApp;
 const init = tg && tg.initData || '';
 const qs = new URLSearchParams(location.search);
 const K = FREE[qs.get('k')] ? qs.get('k') : 'mozhno';
-const F = FREE[K], P = PROD[F.prod];
+const F = FREE[K]; let P = PROD[F.prod];
 const DEMO = !init && (qs.has('demo') || /^(localhost|127\.0\.0\.1)$/.test(location.hostname));
 let D = null, feel = 0;
 const OWN_R = 'Спасибо, что рассказала 🤍 я послушаю твоё сообщение. А пока покажу, что советую дальше';
@@ -386,18 +421,24 @@ $('lp').addEventListener('click', () => {
 });
 $('l-done').addEventListener('click', () => listenOff('ldone'));
 F.a.forEach((t, i) => { const b = el('button'); b.append(el('i'), el('span', '', t)); b.addEventListener('click', () => pick(i + 1, true)); $('feel').append(b); });
-$('b-title').textContent = F.bt; $('b-text').textContent = F.bx;
-P.checks.forEach(t => { const l = el('label'); const c = el('input'); c.type = 'checkbox'; l.append(c, el('i'), el('span', '', t)); c.addEventListener('change', () => { l.classList.toggle('on', c.checked); count(); }); $('chk').append(l); });
-$('s-lead').textContent = P.lead; $('s-big').textContent = P.big;
-$('p-name').textContent = P.name;
-P.meta.forEach(m => $('p-meta').append(el('span', '', m)));
-P.items.forEach(([a, b]) => { const d = el('div', 'it'); d.append(el('small', '', a), el('span', '', b)); $('p-items').append(d); });
-$('pl-t').textContent = P.name + ', фрагмент'; $('pl-s').textContent = 'минута из ' + P.total;
-$('n-text').textContent = P.notice;
-$('st-tag').textContent = P.stTag; P.story.forEach(t => $('st-text').append(el('p', '', t)));
-if (P.rev.length) { $('rev').style.display = ''; P.rev.forEach(s => { const i = new Image(); i.loading = 'lazy'; i.src = s; i.alt = ''; $('rev-img').append(i); }); }
-[F.diff].concat(P.faq).forEach(([q, a]) => { const d = el('details'); d.append(el('summary', '', q), el('p', '', a)); d.addEventListener('toggle', () => { if (d.open && !faqHit) { faqHit = 1; hit('faq'); } }); $('faq').append(d); });
-$('pr-nm').textContent = 'Практика ' + P.name; $('pr-how').textContent = P.how;
+function fill() {
+  ['chk', 'p-meta', 'p-items', 'st-text', 'rev-img', 'faq'].forEach(x => $(x).textContent = ''); $('cnt').textContent = '';
+  $('b-title').textContent = P.bt || F.bt; $('b-text').textContent = P.bx || F.bx;
+  P.checks.forEach(t => { const l = el('label'); const c = el('input'); c.type = 'checkbox'; l.append(c, el('i'), el('span', '', t)); c.addEventListener('change', () => { l.classList.toggle('on', c.checked); count(); }); $('chk').append(l); });
+  $('s-lead').textContent = P.lead; $('s-big').textContent = P.big;
+  $('p-name').textContent = P.name;
+  P.meta.forEach(m => $('p-meta').append(el('span', '', m)));
+  P.items.forEach(([a, b]) => { const d = el('div', 'it'); d.append(el('small', '', a), el('span', '', b)); $('p-items').append(d); });
+  $('pl-t').textContent = P.name + ', фрагмент'; $('pl-s').textContent = 'минута из ' + P.total;
+  $('n-text').textContent = P.notice;
+  $('st-tag').textContent = P.stTag; P.story.forEach(t => $('st-text').append(el('p', '', t)));
+  $('rev').style.display = P.rev.length ? '' : 'none'; if (P.rev.length) { P.rev.forEach(s => { const i = new Image(); i.loading = 'lazy'; i.src = s; i.alt = ''; $('rev-img').append(i); }); }
+  (P === PROD[F.prod] ? [F.diff] : []).concat(P.faq).forEach(([q, a]) => { const d = el('details'); d.append(el('summary', '', q), el('p', '', a)); d.addEventListener('toggle', () => { if (d.open && !faqHit) { faqHit = 1; hit('faq'); } }); $('faq').append(d); });
+  $('pr-nm').textContent = 'Практика ' + P.name; $('pr-how').textContent = P.how;
+}
+fill();
+let reqCode = '';
+REQS.forEach(([code, t]) => { const b = el('button'); b.dataset.c = code; b.append(el('i'), el('span', '', t)); b.addEventListener('click', () => pickReq(code, true)); $('reqs').append(b); });
 let faqHit = 0, chkHit = 0;
 
 function count() {
@@ -414,7 +455,22 @@ function pick(n, byUser) {
   const first = !document.body.classList.contains('open');
   document.body.classList.add('open');
   if (byUser) { hit('f' + n); try { localStorage.setItem('pr_' + K, n); } catch (e) {} try { tg && tg.HapticFeedback && tg.HapticFeedback.selectionChanged(); } catch (e) {} }
-  if (first) { watch(); if (byUser) setTimeout(() => document.querySelector('.dasha').scrollIntoView({behavior: 'smooth', block: 'center'}), 80); }
+  if (first) { if (byUser) setTimeout(() => document.querySelector('.dasha').scrollIntoView({behavior: 'smooth', block: 'center'}), 80); }
+}
+async function pickReq(code, byUser) {
+  if (code === 'kurs') { if (byUser) { hit('q_kurs'); location.href = '/i/?k=' + K; } return; }
+  if (!PROD[code]) return;
+  reqCode = code; P = PROD[code]; fill();
+  [...$('reqs').children].forEach(b => b.classList.toggle('on', b.dataset.c === code));
+  $('reqs').classList.add('done');
+  const first = !document.body.classList.contains('open2');
+  document.body.classList.add('open2');
+  if (byUser) { hit('q_' + code); try { localStorage.setItem('prq_' + K, code); } catch (e) {} }
+  if (DEMO) { D.price = D.full = {horoshaya_devochka: 333, legkost: 333, energiya: 222, otvyazka: 777}[code]; }
+  else if (init && (byUser || (D && D.product !== code))) { try { const r = await fetch(API + '/api/pr?k=' + K + '&p=' + code, {headers: {'X-Init-Data': init}}); if (r.ok) D = await r.json(); } catch (e) {} }
+  $('pr-n').style.fontSize = ''; paint();
+  if (first) watch();
+  if (byUser) setTimeout(() => $('rest').scrollIntoView({behavior: 'smooth', block: 'start'}), 80);
 }
 function watch() {
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold: .12});
@@ -442,7 +498,7 @@ async function load() {
   }
   paint();
   const f = (D && D.feel) || saved;
-  if (f >= 1 && f <= 4) pick(f, false);
+  if (f >= 1 && f <= 4) { pick(f, false); let rq = (D && D.req) || ''; if (!rq) { try { rq = localStorage.getItem('prq_' + K) || ''; } catch (e) {} } if (PROD[rq]) pickReq(rq, false); }
   else if (!(D && D.listened) && !qs.has('q')) listenOn();
 }
 document.querySelectorAll('[data-pay]').forEach(b => b.addEventListener('click', () => {
