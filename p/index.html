@@ -44,7 +44,7 @@
   .dasha { display:none; margin:14px 14px 0; padding:16px 18px 18px; border-radius:20px; background:linear-gradient(160deg, rgba(243,198,107,.2), rgba(243,198,107,.07)); }
   body.open .dasha { display:block; animation:up .5s ease both; }
   .dasha .who { display:flex; align-items:center; gap:10px; margin-bottom:10px; }
-  .dasha .who span { width:34px; height:34px; border-radius:50%; background:var(--gold); color:var(--bg); font-weight:800; font-size:16px; display:grid; place-items:center; }
+  .dasha .who span { width:44px; height:44px; flex:none; border-radius:50%; background:var(--gold) url(/p/img/dasha.jpg) center/cover; box-shadow:0 0 0 2px var(--gold); color:var(--bg); font-weight:800; font-size:16px; display:grid; place-items:center; }
   .dasha .who b { font-weight:700; font-size:14.5px; }
   .dasha .who small { display:block; font-weight:500; font-size:12.5px; color:var(--muted); }
   .dasha p { margin:0; font-size:17px; line-height:1.42; }
@@ -181,7 +181,7 @@
   <button class="own" id="own">Расскажу своими словами</button>
   <div class="hint">Нажми на свой вариант, я отвечу. Или напиши мне своими словами либо запиши голосовое в бота, я послушаю</div>
 
-  <div class="dasha"><div class="who"><span>Д</span><b>Даша<small>гипнолог и энергодиагност</small></b></div><p id="d-text"></p></div>
+  <div class="dasha"><div class="who"><span></span><b>Даша<small>гипнолог и энергодиагност</small></b></div><p id="d-text"></p></div>
 
   <div class="req"><div class="tag">чтобы посоветовать точнее</div><h2>Что сейчас забирает у тебя больше всего сил?</h2><div class="feel" id="reqs"></div></div>
 
