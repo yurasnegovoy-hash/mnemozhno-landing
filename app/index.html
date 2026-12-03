@@ -158,9 +158,14 @@ ym(113916832, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLa
   .fp .small { line-height: 1.35; }
   .fp .mark { margin-left: 8px; white-space: nowrap; }
   .fp .btn.sm { margin-top: auto; align-self: flex-start; width: auto; padding: 8px 18px; font-size: 14px; }
-  .free { margin-top: 18px; }
-  .prog { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
-  .prog-t { font-family: 'Manrope', sans-serif; font-weight: 800; font-size: 20px; margin-top: 4px; }
+  .free { margin-top: 22px; }
+  .sh { margin-bottom: 12px; }
+  .sh h2 { margin: 4px 0 0; font-size: 21px; }
+  .sh .small { margin: 4px 0 0; }
+  section { margin-top: 30px; }
+  .prog { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+  .prog-t { font-family: 'Manrope', sans-serif; font-weight: 800; font-size: 21px; margin-top: 4px; letter-spacing: -.01em; }
+  .dots { padding-bottom: 6px; }
   .dots { display: flex; gap: 6px; }
   .dots i { width: 10px; height: 10px; border-radius: 50%; border: 1px solid var(--gold2); }
   .dots i.on { background: var(--gold); border-color: var(--gold); }
@@ -182,17 +187,20 @@ ym(113916832, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLa
   .howto { margin-top: 12px; border: 1px solid var(--line); border-radius: 16px; padding: 12px 14px; background: rgba(36, 8, 15, .55); }
   .howto summary { cursor: pointer; color: var(--gold); font-size: 13px; letter-spacing: .08em; text-transform: uppercase; list-style: none; }
   .howto summary::-webkit-details-marker { display: none; }
+  .howto summary { display: flex; justify-content: space-between; align-items: center; }
+  .howto summary:after { content: "+"; font-size: 18px; line-height: 1; }
+  .howto[open] summary:after { content: "−"; }
   .paid { display: flex; flex-direction: column; gap: 8px; }
   .pd { display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 16px; border: 1px solid var(--line); background: linear-gradient(90deg, color-mix(in srgb, var(--c) 55%, transparent), rgba(36, 8, 15, .6)); cursor: pointer; }
   .pd-ic { flex: 0 0 40px; height: 40px; border-radius: 12px; background: rgba(0, 0, 0, .25); display: grid; place-items: center; color: var(--gold); }
   .pd-m { flex: 1; min-width: 0; }
   .pd-t { font-weight: 600; }
   .pd-p { font-weight: 700; color: var(--gold); white-space: nowrap; }
-  .kp { border-radius: 22px; padding: 20px; cursor: pointer; text-align: center; background: radial-gradient(120% 90% at 50% 0%, #7e1f35 0%, #3D0B18 60%, #24080F 100%); border: 1px solid var(--line); }
-  .kp-t { font-family: 'Manrope', sans-serif; font-weight: 800; font-size: 30px; margin: 4px 0 6px; }
+  .kp { border-radius: 22px; padding: 20px; cursor: pointer; text-align: left; background: radial-gradient(120% 90% at 50% 0%, #7e1f35 0%, #3D0B18 60%, #24080F 100%); border: 1px solid var(--line); }
+  .kp-t { font-family: 'Manrope', sans-serif; font-weight: 800; font-size: 28px; margin: 0 0 6px; letter-spacing: -.01em; }
   .kp-s { color: var(--muted); font-size: 14px; }
-  .arch { display: flex; justify-content: center; gap: 6px; margin: 18px 0 14px; }
-  .arch span { width: 30px; height: 44px; border: 1px solid rgba(232, 201, 138, .55); border-radius: 15px 15px 4px 4px; display: grid; place-items: center; font-family: 'Manrope', sans-serif; font-weight: 800; color: var(--gold); font-size: 15px; }
+  .arch { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin: 18px 0 14px; }
+  .arch span { height: 48px; border: 1px solid rgba(232, 201, 138, .55); border-radius: 15px 15px 4px 4px; display: grid; place-items: center; font-family: 'Manrope', sans-serif; font-weight: 800; color: var(--gold); font-size: 15px; }
   .kp-f { font-size: 13px; color: var(--muted); margin-bottom: 14px; }
 </style>
 </head>
@@ -347,15 +355,15 @@ function freeBlock(d) {
   return html;
 }
 function paidBlock(rest, hasOwn) {
-  return `<section><h2>${hasOwn ? 'Другие практики Даши' : 'Когда захочется глубже'}</h2>
-    <p class="small" style="margin:-6px 0 12px">платные практики, покупаются один раз и остаются навсегда</p><div class="paid">
+  return `<section><div class="sh"><div class="kicker">платные практики</div><h2>${hasOwn ? 'Другие практики Даши' : 'Когда захочется глубже'}</h2>
+    <p class="small">покупаются один раз и остаются у тебя навсегда</p></div><div class="paid">
     ${rest.map(p => { const x = PAID[p.key] || ['', '', '#5a2030']; return `<div class="pd" data-link="${esc(p.buy)}" style="--c:${x[2]}">
       <div class="pd-ic">${LOCK}</div><div class="pd-m"><div class="pd-t">${esc(p.title)}</div><div class="small">${esc(x[0])} · ${esc(x[1])}</div></div>
       <span class="pd-p">${rub(p.price)}</span></div>`; }).join('')}</div></section>`;
 }
 function kursPromo() {
   const arches = Array.from({length: 7}, (_, i) => `<span>${i + 1}</span>`).join('');
-  return `<section><div class="kp" data-go="/i/?k=mozhno"><div class="kicker">интенсив</div><div class="kp-t">«Мне можно»</div>
+  return `<section><div class="sh"><div class="kicker">интенсив</div><h2>Когда хочется убрать причину</h2></div><div class="kp" data-go="/i/?k=mozhno"><div class="kp-t">«Мне можно»</div>
     <div class="kp-s">7 вечеров, чтобы перестать заслуживать любовь, отдых и внимание</div><div class="arch">${arches}</div>
     <div class="kp-f">4 видеоурока · 3 практики · рабочая тетрадь</div><button class="btn">смотреть программу · от 990 ₽</button></div></section>`;
 }
