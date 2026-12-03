@@ -40,7 +40,7 @@
 
   .days { margin:14px 0 0; padding:0 14px; display:grid; gap:10px; }
   .day { display:flex; gap:14px; background:var(--card); border-radius:18px; padding:12px; align-items:stretch; }
-  .day img { flex:none; width:84px; height:104px; object-fit:cover; object-position:right center; border-radius:12px; background:#3a1a20; }
+  .day img { flex:none; width:84px; height:104px; object-fit:cover; border-radius:12px; background:#3a1a20; }
   .day .tx { flex:1; min-width:0; display:flex; flex-direction:column; justify-content:center; }
   .day small { font-weight:800; font-size:10.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--gold); }
   .day b { display:block; font-weight:700; font-size:16px; line-height:1.22; margin:3px 0 4px; }
@@ -157,7 +157,7 @@ const DAYS = [
   ['итог', 'Моё «можно» на месяц', 'Сравниваешь цифру первого и седьмого вечера и выбираешь три маленьких шага на 30 дней']
 ];
 DAYS.forEach(([kind, name, text], i) => {
-  const d = el('div', 'day rv'), im = new Image(); im.loading = 'lazy'; im.alt = ''; im.src = '/app/covers/d' + (i + 1) + '.jpg';
+  const d = el('div', 'day rv'), im = new Image(); im.loading = 'lazy'; im.alt = ''; im.src = 'img/d' + (i + 1) + '.jpg';
   const tx = el('div', 'tx'); tx.append(el('small', '', 'вечер ' + (i + 1) + ' · ' + kind), el('b', '', name), el('span', '', text));
   d.append(im, tx); $('days').append(d);
 });
