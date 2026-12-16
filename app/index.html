@@ -371,7 +371,7 @@ const PAID = {
   energiya: ['14 минут', 'когда сил нет и ничего не хочется', '#8a4128'],
   legkost: ['10 минут', 'когда вечером тело не отпускает', '#3d3266'],
   horoshaya_devochka: ['8 минут', 'когда тащишь всё на себе и не умеешь отказывать', '#8a2c42'],
-  otvyazka: ['22 минуты', 'когда не можешь отпустить его', '#6e2f5c'],
+  otvyazka: ['23 минуты', 'когда не можешь отпустить его', '#6e2f5c'],
   zhizn: ['10 минут', 'когда хочется прожить день своей мечты', '#7a4a1c'],
   muzh_mechty: ['10 минут', 'когда хочется почувствовать себя любимой', '#8a1f3a']
 };
@@ -495,6 +495,9 @@ function playItem(item) {
   a.dataset_url = item.dataset.audio;
   a.ontimeupdate = () => { if (a !== player) return; seekPaint(); if (k && a.duration && a.currentTime / a.duration > 0.9) lis(k, 'end'); };
   a.onloadedmetadata = () => a === player && seekPaint();
+  const ttl = item.dataset.t || (item.querySelector('.t') || {}).textContent || 'практика', cap = x => { if (a === player) pl.querySelector('.pl-t').textContent = x; };
+  a.onwaiting = () => cap(ttl + ' · загружаю'); a.onplaying = () => cap(ttl);
+  a.onerror = () => cap('Не загрузилось, закрой кабинет и открой снова');
   a.onplay = a.onpause = () => a === player && paint();
   a.onended = () => { if (k) lis(k, 'end'); paint(); };
   pl.querySelector('.pl-t').textContent = item.dataset.t || (item.querySelector('.t') || {}).textContent || 'практика';
