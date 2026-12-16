@@ -392,10 +392,12 @@ function avtBlock(a, ready) {
     <div class="avt-s">${p ? `игра за ${p} ₽ оплачена, доставай подарок` : 'достань подарок золотой клешнёй, пустых игр нет, от 300 ₽'}</div><button class="btn">${p ? 'играть' : 'открыть автомат'}</button></div></div></section>`;
 }
 const PERS = {gipnoz: ['Первая сессия гипноза', '1,5 часа с Дашей, один запрос', 'moon'], diag: ['Энергодиагностика', 'личный разбор от Даши', 'lotus'], mak: ['Расклад на МАК-картах', 'напиши Даше один вопрос', 'crystal', 1]};
+const many = (n, a, b, c) => { const d = n % 10, h = n % 100; return d === 1 && h !== 11 ? a : d > 1 && d < 5 && (h < 12 || h > 14) ? b : c; };
+const PN = {mak: ['расклад', 'расклада', 'раскладов'], gipnoz: ['сессия', 'сессии', 'сессий'], diag: ['разбор', 'разбора', 'разборов']};
 function persBlock(a) {
   const l = ((a && a.personal) || []).filter(x => PERS[x.k]).sort((x, y) => (PERS[x.k][3] || 0) - (PERS[y.k][3] || 0));
   if (!l.length) return '';
-  return `<section><h2>Личное от Даши</h2><div class="pers">${l.map(x => { const v = PERS[x.k]; return `<div class="pr${v[3] ? ' soft' : ''}"><img src="${IMG}${v[2]}.webp" alt=""><div class="pr-m"><div class="pr-t">${v[0]}</div><div class="small">${v[1]}</div></div><button class="btn" data-link="DASHA">написать</button></div>`; }).join('')}</div></section>`;
+  return `<section><h2>Личное от Даши</h2><div class="pers">${l.map(x => { const v = PERS[x.k]; return `<div class="pr${v[3] ? ' soft' : ''}"><img src="${IMG}${v[2]}.webp" alt=""><div class="pr-m"><div class="pr-t">${v[0]}</div><div class="small">${x.n > 1 ? `у тебя ${x.n} ${many(x.n, ...PN[x.k])}${x.k === 'mak' ? ', по вопросу на каждый' : ''}` : v[1]}</div></div><button class="btn" data-link="DASHA">написать</button></div>`; }).join('')}</div></section>`;
 }
 function nowPick(heard) {
   const h = (new Date().getUTCHours() + 3) % 24;

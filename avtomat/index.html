@@ -210,8 +210,8 @@ sheet.querySelector('.buy').onclick=async()=>{const p=shP,by=sheet.querySelector
  if(!SRV.auth){go(BOT);return}
  by.disabled=true;by.textContent='Открываю оплату';try{const d=await call('link',{price:p});if(d.url){go(d.url);waitPay=p;sheet.close();hint('Жду оплату, потом сразу играем')}else if(d.error==='start')go(BOT);else{sheet.querySelector('.st').textContent=d.error==='full'?'Эти практики у тебя уже есть':'Не получилось, попробуй ещё раз';by.disabled=false;by.textContent='Оплатить '+p+' ₽'}}catch(e){sheet.querySelector('.st').textContent='Нет связи, попробуй ещё раз';by.disabled=false;by.textContent='Оплатить '+p+' ₽'}};
 /* оплатила и вернулась: попытка появляется сама */
-const marks=()=>document.querySelectorAll('.coin').forEach(c=>c.classList.toggle('paid',LIVE&&SRV.credits[c.dataset.p]>0));
-async function tickPay(){await sync();marks();if(mode!=='pay'||sheet.open)return;const p=[700,500,300].find(x=>SRV.credits[x]>0);if(waitPay&&SRV.credits[waitPay]>0){start(waitPay)}else if(p&&!waitPay)hint('Игра за '+p+' ₽ оплачена, нажми на монету')}
+const marks=()=>document.querySelectorAll('.coin').forEach(c=>c.classList.toggle('paid',LIVE&&!SRV.free&&SRV.credits[c.dataset.p]>0));
+async function tickPay(){await sync();marks();if(mode!=='pay'||sheet.open)return;const p=[700,500,300].find(x=>SRV.credits[x]>0);if(waitPay&&SRV.credits[waitPay]>0){start(waitPay)}else if(p&&!waitPay&&!SRV.free)hint('Игра за '+p+' ₽ оплачена, нажми на монету')}
 if(LIVE){tickPay();document.addEventListener('visibilitychange',()=>{if(!document.hidden)tickPay()});setInterval(()=>{if(waitPay&&!document.hidden&&mode==='pay')tickPay()},4000)}
 sheet.querySelector('.no').onclick=()=>sheet.close();sheet.onclick=e=>{if(e.target===sheet)sheet.close()};
 $('#snd').onclick=()=>{mute=!mute;audio();$('#snd').classList.toggle('off',mute);if(master)master.gain.setTargetAtTime(mute?0:.5,AC.currentTime,.05)};
