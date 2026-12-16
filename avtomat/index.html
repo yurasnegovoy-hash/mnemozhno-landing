@@ -92,7 +92,7 @@ const P={
  diag:{n:'Энергодиагностика',l:['Энерго-','диагностика'],d:'Личный разбор от Даши, без рисунка',o:'lotus',b:'Записаться',g:1},
  gipnoz:{n:'Первая сессия гипноза',l:['Сессия','гипноза'],d:'Личная работа с Дашей, 1,5 часа, один запрос',o:'moon',b:'Записаться',g:1},
  mak:{n:'Расклад на МАК-картах',l:['Расклад на','МАК-картах'],d:'Личный ответ Даши на один твой вопрос',o:'crystal',b:'Задать вопрос'}};
-const SETS=AVT.GRID,decks={};for(const p in SETS)decks[p]=AVT.deck(p);
+const SETS=AVT.GRID;
 /* боевой режим на shkapulya.ru: оплату, попытки и подарок решает сервер бота. Везде ещё это демо */
 const API='https://200-165-230-69.sslip.io',BOT='https://t.me/shkapulyaa_bot?start=avtomat',DASHA='https://t.me/shkapulya';
 const TG=window.Telegram&&Telegram.WebApp&&Telegram.WebApp.initData?Telegram.WebApp:null,LIVE=/(^|\.)shkapulya\.ru$/.test(location.hostname);
@@ -102,7 +102,7 @@ if(TG&&TG.BackButton&&/\/app\//.test(document.referrer)){TG.BackButton.show();TG
 let SRV={credits:{},chance:{},full:[],auth:false},waitPay=0;
 async function call(path,body){const h={'X-Init-Data':TG?TG.initData:''};if(body)h['Content-Type']='application/json';const q=await fetch(API+'/api/avt/'+path,{method:body?'POST':'GET',headers:h,body:body?JSON.stringify(body):undefined});const d=await q.json();return d}
 async function sync(){if(!LIVE)return;try{const d=await call('state');if(d&&d.grid){SRV=d;for(const p in d.grid)SETS[p]=d.grid[p]}}catch(e){}}
-const demo={gift:async p=>{const b=decks[p]?decks[p].shift():null;if(decks[p]&&!decks[p].length)decks[p]=AVT.deck(p);return [...(b?[b]:[]),...AVT.roll(p).c,...SETS[p].always].map(k=>P[k])}};
+const demo={gift:async p=>{const b=AVT.bonus(p);return [...(b?[b]:[]),...AVT.roll(p).c,...SETS[p].always].map(k=>P[k])}};
 const api={gift:async p=>{if(!LIVE)return demo.gift(p);const nonce=Array.from(crypto.getRandomValues(new Uint32Array(3)),x=>x.toString(36)).join('-');
  for(let i=0;i<40;i++){try{const d=await call('play',{price:p,nonce});if(d.set)return d.set.map(k=>({...P[k],k:KAB[k]||k}));if(d.error)break}catch(e){hint('Связь пропала, подарок не потеряется')}await new Promise(r=>setTimeout(r,1500))}
  return null}};
@@ -201,7 +201,7 @@ const sheet=$('#sheet');let shP=0;const pct=w=>String(w).replace('.',',')+' %';
 function openSheet(p){if(mode!=='pay')return;audio();hint('');tone(880,.4,.07);shP=p;const G=SETS[p],names=c=>c.map(k=>P[k].n).join(' + ');
  sheet.querySelector('h2').textContent=p+' ₽';const al=sheet.querySelector('.al');al.hidden=!G.always.length;al.textContent=G.always.length?names(G.always)+' и пакет из трёх практик получает каждый':'';
  const ul=sheet.querySelector('ul');ul.innerHTML='';for(const r of G.rows){const li=document.createElement('li'),a=document.createElement('span'),b=document.createElement('b');a.textContent=names(r.c);b.textContent=pct(r.w);if(r.c.some(k=>P[k].g))li.className='g';li.append(a,b);ul.append(li)}
- const bn=sheet.querySelector('.bn');bn.innerHTML='';if(G.bonus){const L=LIVE&&SRV.chance&&SRV.chance[p],d=decks[p],rows=Object.keys(G.bonus).map(k=>[k,L?L[k]:d.filter(x=>x===k).length/d.length*100]).filter(x=>x[1]>0);
+ const bn=sheet.querySelector('.bn');bn.innerHTML='';if(G.bonus){const L=LIVE&&SRV.chance&&SRV.chance[p],rows=Object.keys(G.bonus).map(k=>[k,L?L[k]:G.bonus[k]]).filter(x=>x[1]>0);
   if(rows.length){const h=document.createElement('p');h.textContent='И сверху может выпасть';bn.append(h);for(const [k,c] of rows){const e=document.createElement('div'),a=document.createElement('span'),b=document.createElement('b');a.textContent=P[k].n;b.textContent=pct(Math.round(c*10)/10);e.append(a,b);bn.append(e)}}}bn.hidden=!bn.children.length;
  const has=SRV.credits[p]>0,full=LIVE&&SRV.full.includes(p)&&!has,by=sheet.querySelector('.buy');by.disabled=full;by.textContent=full?'Эти практики у тебя уже есть':!LIVE||has?'Играть':SRV.auth?'Оплатить '+p+' ₽':'Открыть в Telegram';sheet.querySelector('.st').textContent=LIVE?'':'Демо, деньги не спишутся';if(!sheet.open)sheet.showModal()}
 document.querySelectorAll('#pay button').forEach(b=>b.onclick=()=>openSheet(+b.dataset.p));
