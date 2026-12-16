@@ -202,18 +202,70 @@ ym(113916832, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLa
   .arch { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin: 18px 0 14px; }
   .arch span { height: 48px; border: 1px solid rgba(232, 201, 138, .55); border-radius: 15px 15px 4px 4px; display: grid; place-items: center; font-family: 'Manrope', sans-serif; font-weight: 800; color: var(--gold); font-size: 15px; }
   .kp-f { font-size: 13px; color: var(--muted); margin-bottom: 14px; }
+
+  /* 16.12: шапка в строку, свои практики карточками, плеер снизу, автомат и личные подарки */
+  header { display: flex; align-items: center; gap: 14px; text-align: left; padding: 18px 0 0; }
+  .ava { flex: none; margin: 0; width: 52px; height: 52px; }
+  h1 { font-size: 24px; margin: 0; line-height: 1.15; }
+  .hello { font-size: 14px; line-height: 1.35; }
+  section { margin-top: 32px; }
+  body.has-player { padding-bottom: calc(120px + env(safe-area-inset-bottom)); }
+  .btn { width: auto; min-height: 46px; padding: 11px 24px; border-radius: 23px; }
+  .day-body .btn, .tariffs .btn { width: 100%; }
+  footer { text-align: center; } footer .btn { display: inline-flex; }
+  .free { margin-top: 32px; }
+  .mygrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .my { position: relative; padding: 0; border: 1px solid rgba(232, 201, 138, .35); border-radius: 20px; overflow: hidden; text-align: left; font: inherit; color: var(--cream); cursor: pointer; background: radial-gradient(circle at 50% 30%, #8f1a2e, #42060f 55%, #22040b); display: flex; flex-direction: column; }
+  .my-art { position: relative; aspect-ratio: 1 / .92; display: grid; place-items: center; overflow: hidden; }
+  .my-art .full { width: 100%; height: 100%; object-fit: cover; object-position: 50% 82%; }
+  .my-art .obj { max-width: 58%; max-height: 74%; object-fit: contain; filter: drop-shadow(0 8px 14px rgba(0, 0, 0, .45)); }
+  .my-pl { position: absolute; right: 10px; bottom: 10px; width: 44px; height: 44px; border-radius: 50%; background: var(--gold); color: #24080F; display: grid; place-items: center; box-shadow: 0 4px 14px rgba(0, 0, 0, .4); }
+  .my-pl svg { width: 17px; height: 17px; }
+  .my-new { position: absolute; left: 10px; top: 10px; background: var(--gold); color: #24080F; font-size: 12px; font-weight: 700; border-radius: 99px; padding: 3px 10px; }
+  .my-m { padding: 12px 13px 14px; } .my-t { display: block; font-weight: 700; font-size: 15px; line-height: 1.25; text-wrap: balance; } .my-s { display: block; font-size: 13px; color: var(--muted); margin-top: 3px; }
+  .my.on { border-color: var(--gold); box-shadow: 0 0 0 1px var(--gold); }
+  .mygrid.odd .my:first-child { grid-column: 1 / -1; flex-direction: row; align-items: center; }
+  .mygrid.odd .my:first-child .my-art { flex: 0 0 46%; aspect-ratio: 1 / .86; }
+  .mygrid.odd .my:first-child .my-t { font-size: 18px; }
+  .mygrid.odd .my:first-child .my-art { position: static; } .mygrid.odd .my:first-child .my-pl { right: 16px; bottom: 16px; width: 48px; height: 48px; } .mygrid.odd .my:first-child .my-m { padding-bottom: 46px; }
+  .mygrid.odd .my:first-child .full { align-self: stretch; }
+  .avt { position: relative; display: block; border-radius: 22px; overflow: hidden; border: 1px solid rgba(232, 201, 138, .4); cursor: pointer; background: #22040b; }
+  .avt img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+  .avt-in { padding: 14px 18px 18px; } .avt-t { font-weight: 800; font-size: 22px; line-height: 1.2; letter-spacing: -.01em; } .avt-s { color: var(--muted); font-size: 14px; margin: 4px 0 14px; }
+  .avt.ready { border-color: var(--gold); box-shadow: 0 0 34px rgba(232, 180, 100, .28); }
+  .pers { display: grid; gap: 10px; }
+  .pr { display: flex; align-items: center; gap: 14px; padding: 14px; border-radius: 20px; border: 1px solid rgba(255, 226, 170, .6); background: linear-gradient(100deg, #7d4a1c, #4a1a12 60%, #2a0810); }
+  .pr img { flex: none; width: 52px; height: 60px; object-fit: contain; } .pr-m { flex: 1; min-width: 0; } .pr-t { font-weight: 700; font-size: 16px; line-height: 1.25; }
+  .pr .btn { flex: none; padding: 9px 18px; font-size: 14px; min-height: 44px; }
+  .pr.soft { background: linear-gradient(100deg, #5a1526, #2a0810); border-color: var(--line); }
+  #pl { position: fixed; z-index: 20; left: 10px; right: 10px; bottom: calc(10px + env(safe-area-inset-bottom)); max-width: 520px; margin: 0 auto; display: flex; align-items: center; gap: 12px; padding: 10px 14px 10px 10px; border-radius: 22px; background: #4a0f1f; border: 1px solid rgba(232, 201, 138, .5); box-shadow: 0 14px 44px rgba(0, 0, 0, .6); transform: translateY(160%); visibility: hidden; transition: transform .35s cubic-bezier(.2, .8, .3, 1), visibility .35s; }
+  #pl.on { transform: none; visibility: visible; }
+  #pl .play { flex-basis: 46px; height: 46px; } .pl-m { flex: 1; min-width: 0; } .pl-t { font-weight: 600; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .pl-r { display: flex; align-items: center; gap: 10px; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  #pl input { flex: 1; min-width: 0; height: 24px; margin: 0; background: none; -webkit-appearance: none; appearance: none; }
+  #pl input::-webkit-slider-runnable-track { height: 4px; border-radius: 4px; background: linear-gradient(90deg, var(--gold) var(--p, 0%), rgba(247, 239, 230, .2) var(--p, 0%)); }
+  #pl input::-webkit-slider-thumb { -webkit-appearance: none; width: 16px; height: 16px; margin-top: -6px; border-radius: 50%; background: var(--gold); }
+  /* закрытые вечера интенсива: строка, а не серая карточка на полэкрана */
+  .day.locked .cover { display: none; } .day.locked .day-head { opacity: 1; padding: 12px 14px; } .day.locked .day-title { color: var(--muted); } .day.locked .num { border-color: var(--line); color: var(--muted); }
+  .day-when { display: block; font-size: 13px; color: var(--gold); font-weight: 400; }
+  .hc-b { display: inline-flex; padding: 12px 26px; }
+  .kp .btn { display: inline-flex; }
+  @media (max-width: 430px) { .pr { display: grid; grid-template-columns: 52px minmax(0, 1fr); column-gap: 14px; row-gap: 10px; } .pr img { grid-row: 1 / 3; } .pr .btn { justify-self: start; } }
+  @media (max-width: 350px) { .my-t { font-size: 14px; } }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
     <div class="ava"></div>
-    <div class="kicker">та самая Шкапуля</div>
-    <h1>Мой кабинет</h1>
-    <div class="hello" id="hello"></div>
+    <div><h1 id="hello">Мой кабинет</h1>
+    <div class="hello">кабинет той самой Шкапули</div></div>
   </header>
   <main id="app"><div class="state">загружаю твой кабинет…</div></main>
 </div>
+
+<div id="pl" role="region" aria-label="плеер"><button class="play" id="plb" aria-label="пауза"></button><div class="pl-m"><div class="pl-t"></div><div class="pl-r"><span id="plc">0:00</span><input type="range" min="0" max="1000" value="0" aria-label="перемотка"><span id="pld">0:00</span></div></div></div>
 
 <script>
 const API = 'https://200-165-230-69.sslip.io';
@@ -271,7 +323,7 @@ function kursBlock(k) {
           ? `<div class="badge corner"><div class="ic">${PLAY}</div></div>${d.n === freshN ? '<span class="tag-new">новый урок</span>' : ''}`
           : `<div class="badge"><div class="ic">${LOCK}</div>${esc(lockText)}</div>`}
       </div>
-      <div class="day-head"><div class="num">${d.done ? '✓' : d.n}</div><div class="day-title">${esc(d.title)}</div>
+      <div class="day-head"><div class="num">${d.done ? '✓' : d.n}</div><div class="day-title">${esc(d.title)}${d.open ? '' : `<span class="day-when">${esc(lockText)}</span>`}</div>
       <div class="chev">${d.open ? '›' : ''}</div></div>`;
     if (d.open) {
       html += `<div class="day-body"><p class="small" style="margin:0 0 10px">${esc(d.text)}</p>
@@ -319,8 +371,32 @@ const PAID = {
   energiya: ['14 минут', 'когда сил нет и ничего не хочется', '#8a4128'],
   legkost: ['10 минут', 'когда вечером тело не отпускает', '#3d3266'],
   horoshaya_devochka: ['8 минут', 'когда тащишь всё на себе и не умеешь отказывать', '#8a2c42'],
-  otvyazka: ['22 минуты', 'когда не можешь отпустить его', '#6e2f5c']
+  otvyazka: ['22 минуты', 'когда не можешь отпустить его', '#6e2f5c'],
+  zhizn: ['10 минут', 'когда хочется прожить день своей мечты', '#7a4a1c'],
+  muzh_mechty: ['10 минут', 'когда хочется почувствовать себя любимой', '#8a1f3a']
 };
+const IMG = '/avtomat/assets/';
+const ART = {energiya: ['ballR'], legkost: ['star'], horoshaya_devochka: ['bear'], otvyazka: ['heart'], zhizn: ['card_zhizn', 1], muzh_mechty: ['card_muzh', 1]};
+function mineBlock(own) {
+  if (!own.length) return '';
+  const list = own.slice().sort((a, b) => (b.fresh ? 1 : 0) - (a.fresh ? 1 : 0));
+  return `<section><h2>Мои практики</h2><div class="mygrid${list.length % 2 ? ' odd' : ''}">${list.map(p => { const a = ART[p.key] || ['lotus'], x = PAID[p.key] || ['', ''];
+    return `<button class="my" data-audio="${esc(p.url)}" data-k="${esc(p.key)}" data-t="${esc(p.title)}"><span class="my-art"><img class="${a[1] ? 'full' : 'obj'}" src="${IMG}${a[0]}.webp" alt="">${p.fresh ? '<span class="my-new">новая</span>' : ''}<span class="my-pl">${PLAY}</span></span><span class="my-m"><span class="my-t">${esc(p.title)}</span><span class="my-s">${esc(x[0])}</span></span></button>`; }).join('')}</div></section>`;
+}
+/* автомат «Дом Света»: оплаченная игра наверху, приглашение ниже бесплатных практик */
+function avtBlock(a, ready) {
+  if (!a) return '';
+  const p = Object.keys(a.credits || {}).sort((x, y) => y - x)[0];
+  if (ready !== !!p) return '';
+  return `<section><div class="avt${p ? ' ready' : ''}" data-go="/avtomat/"><img src="img/avtomat.jpg" alt="Автомат с подарками"><div class="avt-in"><div class="avt-t">${p ? 'Автомат ждёт тебя' : 'Автомат «Дом Света»'}</div>
+    <div class="avt-s">${p ? `игра за ${p} ₽ оплачена, доставай подарок` : 'достань подарок золотой клешнёй, пустых игр нет, от 300 ₽'}</div><button class="btn">${p ? 'играть' : 'открыть автомат'}</button></div></div></section>`;
+}
+const PERS = {gipnoz: ['Первая сессия гипноза', '1,5 часа с Дашей, один запрос', 'moon'], diag: ['Энергодиагностика', 'личный разбор от Даши', 'lotus'], mak: ['Расклад на МАК-картах', 'напиши Даше один вопрос', 'crystal', 1]};
+function persBlock(a) {
+  const l = ((a && a.personal) || []).filter(x => PERS[x.k]).sort((x, y) => (PERS[x.k][3] || 0) - (PERS[y.k][3] || 0));
+  if (!l.length) return '';
+  return `<section><h2>Личное от Даши</h2><div class="pers">${l.map(x => { const v = PERS[x.k]; return `<div class="pr${v[3] ? ' soft' : ''}"><img src="${IMG}${v[2]}.webp" alt=""><div class="pr-m"><div class="pr-t">${v[0]}</div><div class="small">${v[1]}</div></div><button class="btn" data-link="DASHA">написать</button></div>`; }).join('')}</div></section>`;
+}
 function nowPick(heard) {
   const h = (new Date().getUTCHours() + 3) % 24;
   const byTime = h >= 5 && h < 11 ? 'tasamaya' : (h >= 21 || h < 5) ? 'perednom' : null;
@@ -370,38 +446,62 @@ function kursPromo() {
 
 function render(d) {
   if (new URLSearchParams(location.search).get('view') === 'new') {   // 03.12: посмотреть кабинет глазами новой, без купленного
-    d = Object.assign({}, d, {kurs: null, club: null, heard: [], practices: (d.practices || []).map(p => Object.assign({}, p, {own: false})),
+    d = Object.assign({}, d, {kurs: null, club: null, heard: [], avt: d.avt && {credits: {}, personal: []}, practices: (d.practices || []).map(p => Object.assign({}, p, {own: false})),
       offer: [{key: 'kurs_sama', name: 'Сама', price: 990, link: 'https://t.me/shkapulyaa_bot?start=mozhno_sama'}, {key: 'kurs_vmeste', name: 'Вместе', price: 1990, link: 'https://t.me/shkapulyaa_bot?start=mozhno_vmeste'}, {key: 'kurs_dasha', name: 'С Дашей', price: 4990, link: 'https://t.me/shkapulyaa_bot?start=mozhno_s_dashey'}]});
   }
-  document.getElementById('hello').textContent = d.name ? `привет, ${d.name} 🤍` : 'привет 🤍';
+  document.getElementById('hello').textContent = d.name ? `Привет, ${d.name}` : 'Мой кабинет';
   const giftsHtml = freeBlock(d);
-  let html = d.kurs ? kursBlock(d.kurs) : giftsHtml;
   const own = d.practices.filter(p => p.own), rest = d.practices.filter(p => !p.own);
+  let html = avtBlock(d.avt, true) + persBlock(d.avt).replaceAll('DASHA', esc(d.dasha)) + (d.kurs ? kursBlock(d.kurs) : '') + mineBlock(own) + (d.kurs ? '' : giftsHtml + avtBlock(d.avt, false));
   if (d.kurs) {
     const kp = d.kurs.days.filter(x => (x.kind || '').startsWith('практика'));
     if (kp.length) html += `<section><h2>Практики из курса</h2><div class="list">${kp.map(x => x.open
       ? `<div class="item"><button class="play" data-goday="${x.n}" aria-label="открыть">${PLAY}</button><div class="meta"><div class="t">${esc(x.name)}<span class="mark">в курсе ✓</span></div><div class="small">вечер ${x.n} · ${esc(x.kind)}</div></div></div>`
       : `<div class="item"><div class="lock">${LOCK}</div><div class="meta"><div class="t">${esc(x.name)}</div><div class="small">откроется в вечер ${x.n}</div></div></div>`).join('')}</div></section>`;
   }
-  if (own.length) html += `<section><h2>Мои практики</h2><div class="list">${own.map(p => audioItem(p, true, 'куплено ✓')).join('')}</div></section>`;
   if (rest.length) html += paidBlock(rest, own.length);
-  if (d.kurs) html += giftsHtml; else html += kursPromo();
+  if (d.kurs) html += giftsHtml + avtBlock(d.avt, false); else html += kursPromo();
   if (d.club) html += `<section><div class="card center"><div class="script">FEMININE CLUB</div><p class="small">ты внутри клуба</p><button class="btn" data-link="${esc(d.club.link)}">открыть клуб</button></div></section>`;
   html += `<footer><button class="btn ghost" data-link="${esc(d.dasha)}">написать Даше</button></footer>`;
   app.innerHTML = html;
 }
 
-let player = null, playingEl = null;
+let player = null;
 const lisSent = {};
 function lis(k, e) {
   if (lisSent[k + e]) return;
   lisSent[k + e] = 1;
   api('/api/lis', {method: 'POST', body: JSON.stringify({k, e}), keepalive: true}).catch(() => {});
 }
-function stopAudio() {
-  if (player) { player.pause(); }
-  if (playingEl) { playingEl.classList.remove('playing'); playingEl.querySelector('.play').innerHTML = PLAY; }
+const pl = document.getElementById('pl'), plb = document.getElementById('plb'), plr = pl.querySelector('input');
+const mmss = t => isFinite(t) ? Math.floor(t / 60) + ':' + String(Math.floor(t % 60)).padStart(2, '0') : '0:00';
+function paint() {
+  const on = player && !player.paused;
+  plb.innerHTML = on ? PAUSE : PLAY; plb.setAttribute('aria-label', on ? 'пауза' : 'слушать');
+  document.querySelectorAll('[data-audio]').forEach(x => { const me = player && x.dataset.audio === player.dataset_url; x.classList.toggle('on', !!me); const b = x.querySelector('.my-pl, .play'); if (b) b.innerHTML = me && on ? PAUSE : PLAY; });
 }
+function seekPaint() {
+  if (!player) return;
+  const p = player.duration ? player.currentTime / player.duration : 0;
+  plr.value = p * 1000; plr.style.setProperty('--p', p * 100 + '%');
+  document.getElementById('plc').textContent = mmss(player.currentTime); document.getElementById('pld').textContent = mmss(player.duration);
+}
+function playItem(item) {
+  if (player && player.dataset_url === item.dataset.audio) { if (player.paused) player.play().catch(paint); else player.pause(); return; }
+  if (player) player.pause();
+  const k = item.dataset.k, a = player = new Audio(item.dataset.audio);
+  a.dataset_url = item.dataset.audio;
+  a.ontimeupdate = () => { if (a !== player) return; seekPaint(); if (k && a.duration && a.currentTime / a.duration > 0.9) lis(k, 'end'); };
+  a.onloadedmetadata = () => a === player && seekPaint();
+  a.onplay = a.onpause = () => a === player && paint();
+  a.onended = () => { if (k) lis(k, 'end'); paint(); };
+  pl.querySelector('.pl-t').textContent = item.dataset.t || (item.querySelector('.t') || {}).textContent || 'практика';
+  pl.classList.add('on'); document.body.classList.add('has-player'); seekPaint();
+  if (k) lis(k, 'play');
+  a.play().catch(paint);
+}
+plb.onclick = () => { if (player) player.paused ? player.play().catch(paint) : player.pause(); };
+plr.oninput = () => { if (player && player.duration) { player.currentTime = plr.value / 1000 * player.duration; seekPaint(); } };
 app.addEventListener('click', async (e) => {
   const goEl = e.target.closest('[data-go]');
   if (goEl) { location.href = goEl.dataset.go; return; }
@@ -448,27 +548,8 @@ app.addEventListener('click', async (e) => {
     } catch (err) { doneBtn.disabled = false; }
     return;
   }
-  const play = e.target.closest('.play');
-  if (play) {
-    const item = play.closest('[data-audio]');
-    if (playingEl === item && player && !player.paused) { stopAudio(); return; }
-    stopAudio();
-    if (!player || player.src !== item.dataset.audio) {
-      player = new Audio(item.dataset.audio);
-      const k = item.dataset.k;   // 03.12: купленная практика сообщает боту «включила» и «дослушала», бот спросит «как тебе?»
-      player.ontimeupdate = () => {
-        if (playingEl && player.duration) playingEl.querySelector('.bar i').style.width = (100 * player.currentTime / player.duration) + '%';
-        if (k && player.duration && player.currentTime / player.duration > 0.9) lis(k, 'end');
-      };
-      player.onended = () => { if (k) lis(k, 'end'); stopAudio(); };
-      if (k) lis(k, 'play');
-    }
-    playingEl = item;
-    item.classList.add('playing');
-    play.innerHTML = PAUSE;
-    player.play().catch(stopAudio);
-    return;
-  }
+  const au = e.target.closest('.my[data-audio]') || (e.target.closest('.play') && e.target.closest('[data-audio]'));
+  if (au) { playItem(au); return; }
   const head = e.target.closest('.day:not(.locked) .day-head, .day:not(.locked) .cover');
   if (head) toggleDay(head.parentElement);
 });
@@ -488,6 +569,8 @@ async function load() {
     const m = firstLoad && location.hash.match(/^#d(\d+)$/);
     firstLoad = false;
     const day = m && document.getElementById('d' + m[1]);
+    const pm = location.hash.match(/^#p-([a-z_]+)$/), pe = pm && document.querySelector(`.my[data-k="${pm[1]}"]`);
+    if (pe) { pe.classList.add('on'); setTimeout(() => pe.scrollIntoView({behavior: 'smooth', block: 'center'}), 250); }
     if (day && !day.classList.contains('locked')) {
       toggleDay(day, true);
       setTimeout(() => day.scrollIntoView({behavior: 'smooth', block: 'start'}), 150);

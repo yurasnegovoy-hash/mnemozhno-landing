@@ -97,12 +97,14 @@ const SETS=AVT.GRID,decks={};for(const p in SETS)decks[p]=AVT.deck(p);
 const API='https://200-165-230-69.sslip.io',BOT='https://t.me/shkapulyaa_bot?start=avtomat',DASHA='https://t.me/shkapulya';
 const TG=window.Telegram&&Telegram.WebApp&&Telegram.WebApp.initData?Telegram.WebApp:null,LIVE=/(^|\.)shkapulya\.ru$/.test(location.hostname);
 if(TG){try{TG.ready();TG.expand();TG.disableVerticalSwipes&&TG.disableVerticalSwipes();TG.setHeaderColor&&TG.setHeaderColor('#14020a');TG.setBackgroundColor&&TG.setBackgroundColor('#14020a')}catch(e){}}
+const KAB={devochka:'horoshaya_devochka',muzh:'muzh_mechty'};
+if(TG&&TG.BackButton&&/\/app\//.test(document.referrer)){TG.BackButton.show();TG.BackButton.onClick(()=>{TG.BackButton.hide();location.href='/app/'})}
 let SRV={credits:{},left:{},full:[],auth:false},waitPay=0;
 async function call(path,body){const h={'X-Init-Data':TG?TG.initData:''};if(body)h['Content-Type']='application/json';const q=await fetch(API+'/api/avt/'+path,{method:body?'POST':'GET',headers:h,body:body?JSON.stringify(body):undefined});const d=await q.json();return d}
 async function sync(){if(!LIVE)return;try{const d=await call('state');if(d&&d.grid){SRV=d;for(const p in d.grid)SETS[p]=d.grid[p]}}catch(e){}}
 const demo={gift:async p=>{const b=decks[p]?decks[p].shift():null;if(decks[p]&&!decks[p].length)decks[p]=AVT.deck(p);return [...(b?[b]:[]),...AVT.roll(p).c,...SETS[p].always].map(k=>P[k])}};
 const api={gift:async p=>{if(!LIVE)return demo.gift(p);const nonce=Array.from(crypto.getRandomValues(new Uint32Array(3)),x=>x.toString(36)).join('-');
- for(let i=0;i<40;i++){try{const d=await call('play',{price:p,nonce});if(d.set)return d.set.map(k=>P[k]);if(d.error)break}catch(e){hint('Связь пропала, подарок не потеряется')}await new Promise(r=>setTimeout(r,1500))}
+ for(let i=0;i<40;i++){try{const d=await call('play',{price:p,nonce});if(d.set)return d.set.map(k=>({...P[k],k:KAB[k]||k}));if(d.error)break}catch(e){hint('Связь пропала, подарок не потеряется')}await new Promise(r=>setTimeout(r,1500))}
  return null}};
 
 const W=1024,H=1536,$=s=>document.querySelector(s),cv=$('#c');let g=cv.getContext('2d');
@@ -219,7 +221,7 @@ const two=n=>n>3&&VW<820;
 function fan(){const n=cards.length;if(!n)return;const W_=$('#win');W_.classList.toggle('many',two(n));const w=cards[0].offsetWidth,top=two(n)?Math.ceil(n/2):n,zone=Math.min(VW*(VH<561?.54:1),980);
  cards.forEach((c,i)=>{const row=two(n)&&i>=top?1:0,m=row?n-top:top,k=i-(row?top:0)-(m-1)/2,sp=m>1?Math.min(w*1.06,(zone-24-w)/(m-1)):0,y=two(n)?(row?1:-1)*w*.82:0,sel=c.classList.contains('sel')&&n>1,tw=two(n)?1.5:4;
   c.style.zIndex=sel?9:i;c.style.transform=`translate3d(${k*sp}px,${y+k*k*w*(two(n)?.01:.04)-(sel?w*(two(n)?.03:.1):0)}px,${sel?40:0}px) rotateZ(${k*tw}deg) rotateY(${tilt.x*9}deg) rotateX(${-tilt.y*9}deg)`})}
-function pick(i){picked=i;const x=win.set[i];cards.forEach((c,j)=>c.classList.toggle('sel',j===i));$('#info h2').textContent=x.n;$('#info p').textContent=x.d;$('#go').textContent=x.b||(LIVE?'Слушать в чате':'Слушать');fan()}
+function pick(i){picked=i;const x=win.set[i];cards.forEach((c,j)=>c.classList.toggle('sel',j===i));$('#info h2').textContent=x.n;$('#info p').textContent=x.d;$('#go').textContent=x.b||'Слушать';fan()}
 /* карты вылетают из подарка по спирали, ложатся веером и переворачиваются по одной */
 function showWin(){const box=$('#cards'),W_=$('#win');box.innerHTML='';const size_=['','one','two'][win.set.length]||'';W_.className=size_+(two(win.set.length)?' many':'');
  cards=win.set.map((x,i)=>{const b=document.createElement('button');b.className='card'+(x.g?' gold':'');b.setAttribute('aria-label',x.n);b.innerHTML=`<div class="in"><div class="f">${x.f?`<img class="full" src="assets/${x.f}.webp" alt="">`:`<img class="obj" src="assets/${x.o}.webp" alt="">`}<span></span><em></em></div><div class="bk"><img src="assets/lotus.webp" alt=""></div></div>`;b.querySelector('span').append(...x.l.map(t=>{const e=document.createElement('i');e.textContent=t;return e}));
@@ -230,7 +232,7 @@ function showWin(){const box=$('#cards'),W_=$('#win');box.innerHTML='';const siz
  setTimeout(()=>{if(!win)return;W_.classList.add('ready');pick(0)},1700+n*620)}
 addEventListener('pointermove',e=>{if(mode!=='reveal'||!cards.length||!$('#win').classList.contains('ready'))return;tilt={x:e.clientX/VW*2-1,y:e.clientY/VH*2-1};if(!reduce)fan()});
 addEventListener('resize',()=>{if(cards.length&&$('#win').classList.contains('ready'))fan()});
-$('#go').onclick=()=>{buzz(15);const x=win&&win.set[picked];if(!LIVE||!x){chime(262,6);return}if(x.b)go(DASHA);else if(TG)TG.close();else go('https://t.me/shkapulyaa_bot')};
+$('#go').onclick=()=>{buzz(15);const x=win&&win.set[picked];if(!LIVE||!x){chime(262,6);return}if(x.b)go(DASHA);else if(TG)location.href='/app/#p-'+x.k;else go('https://t.me/shkapulyaa_bot')};
 $('#again').onclick=()=>{$('#win').className='';cards=[];mode='pay';win=null;petals=[];refill();claw.tx=528;$('#pay').classList.remove('hide');if(LIVE)tickPay()};
 
 /* рисование */
